@@ -128,17 +128,18 @@ const Sidebar = ({ isOpen, onClose }) => {
       {/* Header */}
       <div className="flex items-center justify-between pb-6 mb-6 border-b border-delft-blue/30 relative">
         <div
-          onClick={() => {
-            handleNavigate();
-            onClose();
-          }}
-          className="flex items-center gap-4 p-3 rounded-2xl bg-glass-bg border border-glass-border cursor-pointer group hover:shadow-lg hover-gold-shadow transition-all duration-300"
-        >
+  onClick={() => {
+    handleNavigate();
+    onClose();
+  }}
+  className="flex flex-col items-center gap-0.25 p-3 rounded-2xl bg-glass-bg border border-glass-border cursor-pointer group hover:shadow-lg hover-gold-shadow transition-all duration-300"
+>
+
           <div className="relative">
           <img
   src={logo198bit}
   alt="198Bit Logo"
-  className="h-14"
+  className="h-20"
 />
 
 
@@ -147,12 +148,10 @@ const Sidebar = ({ isOpen, onClose }) => {
             <div className="absolute -top-1 -right-1">
             </div>
           </div>
-          <div>
-            <span className="text-2xl font-bold gradient-text">
-            198 BIT MINER
-            </span>
-            <p className="text-beaver text-xs">Premium Trading</p>
-          </div>
+          <div className="text-center">
+  <p className="text-beaver text-xs">Premium Trading</p>
+</div>
+
         </div>
         <button
           onClick={onClose}
