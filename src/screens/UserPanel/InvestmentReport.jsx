@@ -189,8 +189,8 @@ const InvestmentReport = () => {
   return (
     <div className="space-y-10 mt-5">
       <div>
-        <h1 className="text-3xl font-bold text-white">My Investments</h1>
-        <p className="text-slate-400 mt-1">
+        <h1 className="text-3xl font-bold text-blue-400">My Investments</h1>
+        <p className="text-slate-800 mt-1">
           Track your investment reports.
         </p>
       </div>

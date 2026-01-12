@@ -169,7 +169,7 @@ const RequestWithdrawal = () => {
       <div className="fixed inset-0 bg-black/60 z-50 flex items-center justify-center">
         <div className="bg-slate-900 border border-blue-600 p-6 rounded-xl w-full max-w-sm shadow-2xl">
           <h2 className="text-white text-xl font-bold mb-4">Enter OTP</h2>
-          <p className="text-slate-400 text-sm mb-4">
+          <p className="text-slate-800 text-sm mb-4">
             An OTP has been sent to your registered email or phone number.
           </p>
           <input
@@ -235,7 +235,7 @@ const RequestWithdrawal = () => {
   return (
     <>
       <div className="max-w-2xl mx-auto">
-        <div className="relative bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 border border-blue-800/30 rounded-3xl p-8 shadow-2xl hover:shadow-blue-500/10 transition-all duration-500 overflow-hidden">
+        <div className="relative bg-gradient-to-br from-purple-50 via-white to-blue-50 border border-purple-200 rounded-3xl p-8 shadow-2xl hover:shadow-blue-500/10 transition-all duration-500 overflow-hidden">
           {/* Background Effects */}
           <div className="absolute inset-0 bg-gradient-to-r from-blue-600/5 via-transparent to-cyan-600/5"></div>
           <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-l from-blue-500/10 via-transparent to-transparent rounded-full blur-3xl"></div>
@@ -246,10 +246,11 @@ const RequestWithdrawal = () => {
               <ArrowDownLeft className="w-8 h-8 text-blue-400" />
             </div>
             <div>
-              <h2 className="text-3xl font-bold text-white mb-1">
-                Withdrawal Request
-              </h2>
-              <p className="text-slate-400">
+             <h2 className="text-3xl font-bold bg-gradient-to-r from-purple-600 to-blue-500 bg-clip-text text-transparent mb-1">
+  Withdrawal Request
+</h2>
+
+              <p className="text-slate-800">
                 Withdraw your funds securely to your wallet
               </p>
             </div>
@@ -263,7 +264,7 @@ const RequestWithdrawal = () => {
                 <span className="text-amber-300 font-semibold">
                   Minimum Withdrawal: {getMoneySymbol()} 10
                 </span>
-                <p className="text-amber-200/70 text-sm mt-1">
+                <p className="text-amber-500/70 text-sm mt-1">
                   Please ensure your withdrawal amount meets the minimum
                   requirement
                 </p>
@@ -274,7 +275,7 @@ const RequestWithdrawal = () => {
           {/* Form Fields */}
           <div className="relative space-y-6 mb-8">
             {/* Available Balance */}
-            <div className="mb-2 text-sm text-slate-400 flex justify-between items-center">
+            <div className="mb-2 text-sm text-slate-800 flex justify-between items-center">
               <span>Available to withdraw:</span>
               <span className="font-bold text-green-400">
                 {getMoneySymbol()}
@@ -312,13 +313,13 @@ const RequestWithdrawal = () => {
 
             {/* Remaining Balance */}
             {amount && (
-              <div className="text-sm text-slate-400 flex justify-between items-center">
+              <div className="text-sm text-slate-800 flex justify-between items-center">
                 <span>Remaining Balance:</span>
                 <span
                   className={`font-semibold ${
                     Number(amount) > withdrawalAmount
                       ? "text-red-400"
-                      : "text-yellow-400"
+                      : "text-yellow-500"
                   }`}
                 >
                   {getMoneySymbol()}
@@ -348,7 +349,7 @@ const RequestWithdrawal = () => {
                   {copied ? (
                     <CheckCircle className="w-4 h-4 text-green-400" />
                   ) : (
-                    <Copy className="w-4 h-4 text-slate-400 group-hover:text-blue-400" />
+                    <Copy className="w-4 h-4 text-slate-800 group-hover:text-blue-400" />
                   )}
                 </button>
 
@@ -376,20 +377,20 @@ const RequestWithdrawal = () => {
                 </h3>
                 <div className="space-y-2 text-sm">
                   <div className="flex justify-between">
-                    <span className="text-slate-400">Amount:</span>
+                    <span className="text-slate-800">Amount:</span>
                     <span className="text-white font-semibold">
                       {getMoneySymbol()}
                       {formatAmount(amount)}
                     </span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-slate-400">Destination:</span>
+                    <span className="text-slate-800">Destination:</span>
                     <span className="text-cyan-400 font-mono text-xs">
                       {walletAddress.slice(0, 8)}...{walletAddress.slice(-6)}
                     </span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-slate-400">Gas Fees (4%):</span>
+                    <span className="text-slate-800">Gas Fees (4%):</span>
                     <span className="text-red-400 font-semibold">
                       {getMoneySymbol()}
                       {formatCurrency(gasFees)}
@@ -445,7 +446,7 @@ const RequestWithdrawal = () => {
 
           {/* Security Notice */}
           <div className="mt-6 p-4 bg-slate-800/30 border border-slate-700/30 rounded-xl">
-            <p className="text-xs text-slate-400 flex items-start gap-2">
+            <p className="text-xs text-slate-800 flex items-start gap-2">
               <AlertCircle className="w-4 h-4 text-blue-400 flex-shrink-0 mt-0.5" />
               <span>
                 Withdrawal requests are processed within 24-48 hours. Please

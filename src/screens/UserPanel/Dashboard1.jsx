@@ -398,38 +398,36 @@ const dashboardStats = [
 
 const BTCMiningSection = ({ value = "0.00001732", progress = 32 }) => {
   return (
-    <div className="relative w-full min-h-[600px] flex items-center justify-center overflow-hidden bg-gradient-to-br from-black via-[#050617] to-black px-6">
+    <div className="relative w-full min-h-[600px] flex items-center justify-center overflow-hidden bg-gradient-to-br from-white via-[#f4f6ff] to-white px-6">
 
      
-      <div className="absolute -top-40 -left-40 w-96 h-96 bg-purple-600/30 rounded-full blur-[120px]" />
-      <div className="absolute -bottom-40 -right-40 w-96 h-96 bg-blue-600/30 rounded-full blur-[120px]" />
-
+     <div className="absolute -top-40 -left-40 w-96 h-96 bg-purple-400/20 rounded-full blur-[120px]" />
+      <div className="absolute -bottom-40 -right-40 w-96 h-96 bg-blue-200/20 rounded-full blur-[120px]" />
      
       <div className="relative z-10 flex flex-col items-center text-center">
 
-
-        <h2 className="text-4xl font-extrabold text-white tracking-wide mb-2">
+        <h2 className="text-4xl font-extrabold text-gray-900 tracking-wide mb-2">
           BTC Mining
         </h2>
-        <p className="text-gray-400 mb-12 text-lg">
+
+        <p className="text-black mb-12 text-lg">
           24 Hour Mining Cycle
         </p>
-
         {/* Mining Ring */}
         <div className="relative w-[340px] h-[340px] flex items-center justify-center">
 
-        
-          <div className="absolute inset-0 rounded-full blur-2xl bg-gradient-to-r from-purple-500 via-blue-500 to-purple-500 opacity-40 animate-pulse" />
+          {/* Soft glow */}
+          <div className="absolute inset-0 rounded-full blur-2xl bg-gradient-to-r from-purple-600 via-blue-600 to-purple-600 opacity-30 animate-pulse" />
 
-       
+          {/* Progress ring */}
           <div
             className="absolute inset-0 rounded-full"
             style={{
               background: `conic-gradient(
-                #8b5cf6 0%,
-                #3b82f6 ${progress}%,
-                #1f2937 ${progress}% 100%
-              )`,
+      #7c3aed 0%,         
+      #2563eb ${progress}%, 
+      #d1d5db ${progress}% 100% 
+    )`,
               mask: "radial-gradient(transparent 64%, black 66%)",
               WebkitMask:
                 "radial-gradient(transparent 64%, black 66%)",
@@ -437,16 +435,16 @@ const BTCMiningSection = ({ value = "0.00001732", progress = 32 }) => {
           />
 
        
-          <div className="relative w-[240px] h-[240px] rounded-full bg-white/5 backdrop-blur-xl border border-white/10 shadow-inner flex flex-col items-center justify-center">
+          <div className="relative w-[240px] h-[240px] rounded-full bg-white border border-gray-200 shadow-xl flex flex-col items-center justify-center">
 
-            <span className="text-gray-400 text-lg tracking-widest">
+            <span className="text-gray-500 text-lg tracking-widest">
               BTC
             </span>
-            <span className="text-white text-4xl font-bold mt-2">
+            <span className="text-gray-900 text-4xl font-bold mt-2">
               {value}
             </span>
 
-            <span className="mt-4 text-sm text-purple-400 font-medium">
+             <span className="mt-4 text-sm text-purple-600 font-semibold">
               Mining in Progress
             </span>
           </div>
@@ -467,7 +465,7 @@ const renderCalc = (text) => {
       return (
         <span
           key={index}
-          className="bg-gradient-to-r from-purple-500 via-purple-400 to-white bg-clip-text text-transparent font-semibold"
+          className="bg-gradient-to-r from-purple-500 via-purple-400 to-blue-500 bg-clip-text text-transparent font-semibold"
         >
           {part}
         </span>
@@ -494,8 +492,8 @@ const miningConfig = {
 
 
   return (
-    <div className="space-y-8 min-h-screen p-6 bg-rich-black">
-      {role === "USER" && (
+<div className="space-y-8 min-h-screen p-6 bg-gradient-to-br from-purple-50 via-indigo-50 to-blue-50">
+
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {revenueOverview.map((item) => (
             <StatCard
@@ -510,27 +508,27 @@ const miningConfig = {
             />
           ))}
         </div>
-      )}
       {role === "USER" && (
   <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
     {softwareCards.map((item, index) => (
-      <div
-        key={index}
-        className={`
-          group relative overflow-hidden rounded-2xl p-7
-          bg-gradient-to-br from-black via-[#0c1027] to-black
-          border border-purple-500/20
-          shadow-[0_15px_40px_rgba(0,0,0,0.8)]
-          transition-all duration-500 ease-out
-          hover:-translate-y-2 hover:border-purple-500/50
-          hover:shadow-[0_0_60px_rgba(168,85,247,0.45)]
-          ${item.locked ? "opacity-85 brightness-95" : ""}
-        `}
-      >
+  <div
+    key={index}
+    className={`
+      group relative overflow-hidden rounded-2xl p-7
+      bg-gradient-to-br from-white via-[#f5f7ff] to-white
+      border border-purple-300/40
+      shadow-[0_15px_40px_rgba(0,0,0,0.15)]
+      transition-all duration-500 ease-out
+      hover:-translate-y-2 hover:border-purple-500/50
+      hover:shadow-[0_0_60px_rgba(168,85,247,0.35)]
+      ${item.locked ? "opacity-85 brightness-95" : ""}
+    `}
+  >
   
         <div className="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition duration-700">
           <div className="absolute -top-32 -right-32 w-72 h-72 bg-purple-600/25 rounded-full blur-[120px]" />
-          <div className="absolute bottom-0 left-0 w-56 h-56 bg-blue-600/20 rounded-full blur-[120px]" />
+          <div className="absolute bottom-0 left-0 w-56 h-56 bg-blue-200/20 rounded-full blur-[120px]" />
+
         </div>
 
 
@@ -541,7 +539,7 @@ const miningConfig = {
         )}
 
 
-        <h3 className="relative z-10 text-2xl font-extrabold text-white mb-2 tracking-wide">
+        <h3 className="relative z-10 text-2xl font-extrabold text-gray-900 mb-2 tracking-wide">
           {item.title}
         </h3>
 
@@ -582,7 +580,7 @@ const miningConfig = {
         `
         : `
           bg-gradient-to-r from-indigo-600 via-purple-600 to-indigo-600
-          text-white
+          text-gray-900
           hover:scale-[1.03]
           hover:shadow-[0_0_35px_rgba(139,92,246,0.65)]
           active:scale-95
@@ -611,12 +609,16 @@ const miningConfig = {
         >
           <div className="w-full h-full bg-space-cadet/70 absolute top-0 z-10 left-0"></div>
           <div className="relative z-50 text-left w-full lg:w-2/3">
-            <h3 className="text-3xl font-bold hero-text-gradient mb-3 hero-glow-text">
-              AI Trading Platform
-            </h3>
-            <p className="text-hero-secondary text-lg mb-6 max-w-2xl">
-              Advanced AI algorithms for automated trading and maximum returns.
-            </p>
+            <h3 className="text-3xl font-bold mb-3 
+  bg-gradient-to-r from-purple-300 via-indigo-500 to-blue-500 
+  bg-clip-text text-transparent">
+  AI Trading Platform
+</h3>
+
+            <p className="text-white text-lg mb-6 max-w-2xl">
+  Advanced AI algorithms for automated trading and maximum returns.
+</p>
+
             <button
               className="btn-primary flex items-center gap-3 text-lg hover-gold-shadow"
               onClick={() => navigate(AuthenticatedUserRouters.AI_TRADE)}
@@ -630,7 +632,8 @@ const miningConfig = {
       )}
       
       {role === "USER" && (
-        <div className="card hero-glass">
+        <div className="card hero-glass bg-white text-gray-900">
+
           <UserActivityProgress 
             totalInvestment={Number(totalIncome?.totalInvestment ?? totalIncome?.totalTransaction ?? 0)}
           />

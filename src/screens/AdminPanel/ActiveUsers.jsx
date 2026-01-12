@@ -141,7 +141,10 @@ const ActiveUsers = () => {
             data: response?.data,
           })
         );
-        navigate(AuthenticatedUserRouters.DASHBOARD);
+      navigate("/admin"); // if admin file
+// OR
+navigate("/user");  // if user file
+
         Swal.fire({
           icon: "success",
           text: response?.message || "Access granted successfully",

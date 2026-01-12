@@ -190,7 +190,7 @@ export default function ChangePassword() {
           <h1 className="text-3xl font-bold text-white mb-2">
             Change Password
           </h1>
-          <p className="text-slate-400">
+          <p className="text-slate-800">
             Update your account security credentials
           </p>
         </div>
@@ -220,7 +220,7 @@ export default function ChangePassword() {
                 <button
                   type="button"
                   onClick={() => togglePasswordVisibility("old")}
-                  className="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-300 transition-colors"
+                  className="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-800 hover:text-slate-300 transition-colors"
                 >
                   {showPassword.old ? (
                     <EyeOff className="h-5 w-5" />
@@ -258,7 +258,7 @@ export default function ChangePassword() {
                 <button
                   type="button"
                   onClick={() => togglePasswordVisibility("new")}
-                  className="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-300 transition-colors"
+                  className="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-800 hover:text-slate-300 transition-colors"
                 >
                   {showPassword.new ? (
                     <EyeOff className="h-5 w-5" />
@@ -277,7 +277,7 @@ export default function ChangePassword() {
               {formData.newPassword && !errors.newPassword && (
                 <div className="mt-2">
                   <div className="flex items-center justify-between mb-1">
-                    <span className="text-xs text-slate-400">
+                    <span className="text-xs text-slate-800">
                       Password Strength
                     </span>
                     <span
@@ -328,7 +328,7 @@ export default function ChangePassword() {
                 <button
                   type="button"
                   onClick={() => togglePasswordVisibility("confirm")}
-                  className="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-300 transition-colors"
+                  className="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-800 hover:text-slate-300 transition-colors"
                 >
                   {showPassword.confirm ? (
                     <EyeOff className="h-5 w-5" />
@@ -357,7 +357,7 @@ export default function ChangePassword() {
               <p className="text-xs font-medium text-slate-300 mb-2">
                 Password must contain:
               </p>
-              <ul className="space-y-1 text-xs text-slate-400">
+              <ul className="space-y-1 text-xs text-slate-800">
                 <li className="flex items-center">
                   <span className="w-1.5 h-1.5 bg-blue-400 rounded-full mr-2"></span>
                   At least 8 characters

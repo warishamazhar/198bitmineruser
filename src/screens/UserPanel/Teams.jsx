@@ -133,7 +133,7 @@ const Teams = () => {
       <div className="flex flex-col md:flex-row justify-between md:items-center gap-4">
         {/* <div>
           <h1 className="text-3xl font-bold text-white">My Partners</h1>
-          <p className="text-slate-400 mt-1">View and manage all your partners.</p>
+          <p className="text-slate-800 mt-1">View and manage all your partners.</p>
         </div> */}
         <div className="relative">
           <input
@@ -150,7 +150,7 @@ const Teams = () => {
           visiblePartners?.map((partner, index) => (
           <PartnerCard key={partner.id} partner={partner} index={index} />
         ))) : (
-          <p className="text-slate-400 ">No team found.</p>
+          <p className="text-slate-800 ">No team found.</p>
         )}
       </div>
 

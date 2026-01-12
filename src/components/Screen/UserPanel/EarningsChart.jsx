@@ -54,18 +54,26 @@ const EarningsChart = () => {
             {
               label: `Earnings (${getMoneySymbol()})`,
               data: dataPoints,
-              borderColor: "#38bdf8",
+
+              /* 🔵 Line color */
+              borderColor: "#6366f1", // indigo / purple-blue
+
+              /* 🌈 Soft gradient fill */
               backgroundColor: (context) => {
                 const ctx = context.chart.ctx;
-                const gradient = ctx.createLinearGradient(0, 0, 0, 200);
-                gradient.addColorStop(0, "rgba(56, 189, 248, 0.4)");
-                gradient.addColorStop(1, "rgba(56, 189, 248, 0)");
+                const gradient = ctx.createLinearGradient(0, 0, 0, 240);
+                gradient.addColorStop(0, "rgba(99, 102, 241, 0.35)");
+                gradient.addColorStop(1, "rgba(99, 102, 241, 0)");
                 return gradient;
               },
+
               tension: 0.4,
               fill: true,
-              pointBackgroundColor: "#38bdf8",
-              pointBorderColor: "#fff",
+
+              /* 🔵 Points */
+              pointBackgroundColor: "#6366f1",
+              pointBorderColor: "#ffffff",
+              pointBorderWidth: 2,
               pointHoverRadius: 7,
               pointRadius: 5,
             },
@@ -86,18 +94,31 @@ const EarningsChart = () => {
     maintainAspectRatio: false,
     plugins: {
       legend: { display: false },
+      tooltip: {
+        backgroundColor: "#ffffff",
+        titleColor: "#111827",
+        bodyColor: "#374151",
+        borderColor: "#e5e7eb",
+        borderWidth: 1,
+      },
     },
     scales: {
       x: {
-        grid: { color: "rgba(255, 255, 255, 0.1)" },
-        ticks: { color: "#94a3b8" },
+        grid: {
+          color: "rgba(0, 0, 0, 0.05)",
+        },
+        ticks: {
+          color: "#6b7280",
+        },
       },
       y: {
-        grid: { color: "rgba(255, 255, 255, 0.1)" },
+        grid: {
+          color: "rgba(0, 0, 0, 0.05)",
+        },
         ticks: {
-          color: "#94a3b8",
+          color: "#6b7280",
           callback: function (value) {
-            return "$" + value;
+            return getMoneySymbol() + value;
           },
         },
       },
@@ -105,8 +126,8 @@ const EarningsChart = () => {
   };
 
   return (
-    <div className="bg-slate-800/40 backdrop-blur-lg border border-slate-700/50 rounded-2xl p-6 h-100">
-      <h2 className="text-xl font-semibold text-white mb-4">
+    <div className="bg-white border border-gray-200 rounded-2xl p-6 h-100 shadow-sm">
+      <h2 className="text-xl font-semibold text-gray-900 mb-4">
         Earnings Overview
       </h2>
       <Line data={chartData} options={options} />

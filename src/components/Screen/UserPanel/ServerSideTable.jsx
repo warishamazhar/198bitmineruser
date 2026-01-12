@@ -21,7 +21,7 @@ const ServerSideTable = ({
 
       <div className="overflow-x-auto">
         <table className="w-full text-left">
-          <thead className="text-xs text-slate-400 uppercase">
+          <thead className="text-xs text-slate-800 uppercase">
             <tr className="text-nowrap">
               {columns.map((col) => (
                 <th key={col.accessor} className={`p-3 ${col.className || ""}`}>
@@ -33,7 +33,7 @@ const ServerSideTable = ({
           <tbody className="text-sm">
             {data.length === 0 ? (
               <tr>
-                <td colSpan={columns.length} className="text-center py-8 text-slate-400">
+                <td colSpan={columns.length} className="text-center py-8 text-slate-800">
                   No results found.
                 </td>
               </tr>

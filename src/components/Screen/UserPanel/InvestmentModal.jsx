@@ -222,21 +222,21 @@ const InvestmentModal = ({ plan, onClose }) => {
           </h2>
           <button
             onClick={onClose}
-            className="text-slate-400 hover:text-white text-xl"
+            className="text-slate-800 hover:text-white text-xl"
           >
             <i className="fa-solid fa-times"></i>
           </button>
         </div>
 
         <div className="space-y-4">
-          <div className="text-sm text-slate-400">
+          <div className="text-sm text-slate-800">
             <span className="font-semibold text-white">
               Minimum Investment: {getMoneySymbol()}{actualMinimum}
             </span>
           </div>
 
           <div>
-            <label className="text-sm text-slate-400 mb-2 block">
+            <label className="text-sm text-slate-800 mb-2 block">
               Investment Amount ({getMoneySymbol()})
             </label>
             <input
@@ -265,7 +265,7 @@ const InvestmentModal = ({ plan, onClose }) => {
             disabled={!isAmountValid}
             className={`w-full p-3 rounded-xl font-semibold text-lg transition-colors shadow-lg ${
               !isAmountValid
-                ? "bg-slate-700 text-slate-400 cursor-not-allowed"
+                ? "bg-slate-700 text-slate-800 cursor-not-allowed"
                 : "bg-blue-600 text-white hover:bg-blue-500 shadow-blue-600/30"
             }`}
           >

@@ -202,41 +202,42 @@ const DepositCardPage = () => {
             <span className="text-blue-300 text-sm">ROI Wallet</span>
             <TrendingUp className="w-4 h-4 text-blue-400" />
           </div>
-          <p className="text-2xl font-bold text-white">{getMoneySymbol()}{formatAmount(walletBalance.roiWallet)}</p>
+          <p className="text-2xl font-bold text-slate-900">{getMoneySymbol()}{formatAmount(walletBalance.roiWallet)}</p>
         </div>
         <div className="bg-gradient-to-br from-purple-900/50 to-purple-800/30 border border-purple-700/30 rounded-xl p-4">
           <div className="flex items-center justify-between mb-2">
             <span className="text-purple-300 text-sm">Level Income Wallet</span>
             <UserPlus className="w-4 h-4 text-purple-400" />
           </div>
-          <p className="text-2xl font-bold text-white">{getMoneySymbol()}{formatAmount(walletBalance.levelIncomeWallet)}</p>
+          <p className="text-2xl font-bold text-slate-900">{getMoneySymbol()}{formatAmount(walletBalance.levelIncomeWallet)}</p>
         </div>
         <div className="bg-gradient-to-br from-green-900/50 to-green-800/30 border border-green-700/30 rounded-xl p-4">
           <div className="flex items-center justify-between mb-2">
             <span className="text-green-300 text-sm">Total Deposit Wallet</span>
             <Wallet className="w-4 h-4 text-green-400" />
           </div>
-          <p className="text-2xl font-bold text-white">{getMoneySymbol()}{formatAmount(walletBalance.totalDepositWallet)}</p>
+          <p className="text-2xl font-bold text-slate-900">{getMoneySymbol()}{formatAmount(walletBalance.totalDepositWallet)}</p>
         </div>
       </div>
 
       {/* Main Card */}
-      <div className="relative bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 border border-blue-800/30 rounded-3xl p-8 shadow-2xl hover:shadow-blue-500/10 transition-all duration-500 overflow-hidden">
-        
+      <div className="relative bg-gradient-to-br from-white via-[#f4f6ff] to-white border border-purple-200 rounded-3xl p-8 shadow-xl transition-all duration-500 overflow-hidden">
+
         {/* Background Pattern */}
-        <div className="absolute inset-0 bg-gradient-to-r from-blue-600/5 via-transparent to-cyan-600/5"></div>
+        <div className="absolute inset-0 bg-gradient-to-r from-purple-500/10 via-transparent to-blue-500/10"></div>
+
         
         {/* Header */}
         <div className="relative flex items-center justify-between mb-8">
           <div className="flex items-center gap-4">
             <div className="p-4 bg-gradient-to-br from-green-500/20 to-emerald-500/20 border border-green-500/30 rounded-2xl shadow-lg shadow-green-500/10">
-              <CreditCard className="w-8 h-8 text-green-400" />
+              <CreditCard className="w-8 h-8 text-purple-500" />
             </div>
             <div>
-              <h2 className="text-3xl font-bold text-white mb-1">
+              <h2 className="text-3xl font-bold text-slate-900 mb-1">
                 Deposit Card
               </h2>
-              <p className="text-slate-400">Manage ROI & Level Income wallets</p>
+              <p className="text-slate-600 hover:text-purple-600">Manage ROI & Level Income wallets</p>
             </div>
           </div>
         </div>
@@ -253,7 +254,7 @@ const DepositCardPage = () => {
             className={`px-6 py-3 font-semibold transition-all duration-300 border-b-2 ${
               activeTab === "deposit"
                 ? "border-green-500 text-green-400"
-                : "border-transparent text-slate-400 hover:text-slate-300"
+                : "border-transparent text-slate-600 hover:text-purple-600 hover:text-slate-300"
             }`}
           >
             Deposit for Own ID
@@ -268,7 +269,7 @@ const DepositCardPage = () => {
             className={`px-6 py-3 font-semibold transition-all duration-300 border-b-2 ${
               activeTab === "topup"
                 ? "border-green-500 text-green-400"
-                : "border-transparent text-slate-400 hover:text-slate-300"
+                : "border-transparent text-slate-600 hover:text-purple-600 hover:text-slate-300"
             }`}
           >
             Top-up for Other User
@@ -283,7 +284,7 @@ const DepositCardPage = () => {
             className={`px-6 py-3 font-semibold transition-all duration-300 border-b-2 ${
               activeTab === "transfer"
                 ? "border-green-500 text-green-400"
-                : "border-transparent text-slate-400 hover:text-slate-300"
+                : "border-transparent text-slate-600 hover:text-purple-600 hover:text-slate-300"
             }`}
           >
             Transfer ROI Wallet
@@ -293,7 +294,7 @@ const DepositCardPage = () => {
         {/* Quick Amount Buttons */}
         <div className="relative mb-6">
           <label className="flex items-center gap-2 text-sm font-semibold text-slate-300 mb-3">
-            <DollarSign className="w-4 h-4 text-green-400" />
+            <DollarSign className="w-4 h-4 text-green-800" />
             Quick Select Amount
           </label>
           <div className="grid grid-cols-3 md:grid-cols-6 gap-3">
@@ -327,7 +328,7 @@ const DepositCardPage = () => {
               placeholder="Enter amount"
               min="5"
               step="0.01"
-              className="w-full bg-slate-800/50 border border-slate-700/50 rounded-xl py-4 px-5 text-white text-2xl font-bold focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-green-500/50 transition-all duration-300 group-hover:border-green-600/30 pr-20"
+              className="w-full bg-slate-800/50 border border-slate-700/50 rounded-xl py-4 px-5 text-slate-900 text-2xl font-bold focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-green-500/50 transition-all duration-300 group-hover:border-green-600/30 pr-20"
             />
             {amount && (
               <div className="absolute right-5 top-1/2 -translate-y-1/2">
@@ -367,7 +368,7 @@ const DepositCardPage = () => {
                 value={targetUserId}
                 onChange={(e) => setTargetUserId(e.target.value.trimStart())}
                 placeholder="Enter user ID"
-                className="w-full bg-slate-800/50 border border-slate-700/50 rounded-xl py-4 px-5 text-white font-semibold focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-green-500/50 transition-all duration-300"
+                className="w-full bg-slate-800/50 border border-slate-700/50 rounded-xl py-4 px-5 text-slate-900 font-semibold focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-green-500/50 transition-all duration-300"
               />
             </div>
             {activeTab === "transfer" && amount && Number(amount) > 0 && (
@@ -401,7 +402,7 @@ const DepositCardPage = () => {
           className={`relative w-full py-4 px-6 rounded-xl font-bold text-lg transition-all duration-300 overflow-hidden group ${
             isButtonDisabled
               ? 'bg-slate-700/50 text-slate-500 cursor-not-allowed border border-slate-600/30'
-              : 'bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-500 hover:to-emerald-500 text-white shadow-xl shadow-green-500/25 hover:shadow-green-500/40 hover:scale-[1.02] active:scale-[0.98] border border-green-500/30'
+              : 'bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-500 hover:to-emerald-800 text-slate-900 shadow-xl shadow-green-500/25 hover:shadow-green-500/40 hover:scale-[1.02] active:scale-[0.98] border border-green-500/30'
           }`}
         >
           <div className="relative flex items-center justify-center gap-3">
@@ -427,7 +428,7 @@ const DepositCardPage = () => {
 
         {/* Info Notice */}
         <div className="mt-6 p-4 bg-slate-800/30 border border-slate-700/30 rounded-xl">
-          <p className="text-xs text-slate-400 flex items-start gap-2">
+          <p className="text-xs text-slate-600 hover:text-purple-600 flex items-start gap-2">
             <Shield className="w-4 h-4 text-green-400 flex-shrink-0 mt-0.5" />
             <span>
               {activeTab === "deposit" && "ROI and Level Income can only be used for deposits. They cannot be withdrawn directly to your main wallet."}

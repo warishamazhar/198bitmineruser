@@ -114,7 +114,7 @@ const Header3 = ({ onMenuClick }) => {
       <div className="flex items-center gap-4">
         <button
           onClick={onMenuClick}
-          className="lg:hidden text-slate-400 hover:text-white text-2xl"
+          className="lg:hidden text-slate-800 hover:text-white text-2xl"
         >
           <i className="fa-solid fa-bars"></i>
         </button>
@@ -129,10 +129,10 @@ const Header3 = ({ onMenuClick }) => {
       </div>
 
       <div className="flex items-center gap-3 sm:gap-4">
-        <button className="lg:hidden text-slate-400 hover:text-white text-xl">
+        <button className="lg:hidden text-slate-800 hover:text-white text-xl">
           <i className="fa-solid fa-search"></i>
         </button>
-        {/* <button className="relative text-slate-400 hover:text-white text-xl">
+        {/* <button className="relative text-slate-800 hover:text-white text-xl">
           <i className="fa-solid fa-bell"></i>
           <span className="absolute top-0 right-0 block h-2 w-2 rounded-full bg-red-500 ring-2 ring-slate-900"></span>
         </button> */}
@@ -176,7 +176,7 @@ const Header3 = ({ onMenuClick }) => {
               <p className="font-semibold text-white uppercase">
                 {userInfo?.username}
               </p>
-              <p className="text-sm text-slate-400">
+              <p className="text-sm text-slate-800">
                 {maskWalletAddress(userInfo?.account)}
               </p>
             </div>
@@ -185,12 +185,12 @@ const Header3 = ({ onMenuClick }) => {
                 to={AuthenticatedUserRouters.PROFILE}
                 className="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-slate-800/50"
               >
-                <i className="fa-solid fa-user w-5 text-center text-slate-400"></i>
+                <i className="fa-solid fa-user w-5 text-center text-slate-800"></i>
                 <span>My Profile</span>
               </Link>
               {/* <div className="flex items-center justify-between gap-3 px-3 py-2.5 rounded-lg">
                                 <div className="flex items-center gap-3">
-                                    <i className="fa-solid fa-moon w-5 text-center text-slate-400"></i>
+                                    <i className="fa-solid fa-moon w-5 text-center text-slate-800"></i>
                                     <span>Dark Mode</span>
                                 </div>
                                 <button 
@@ -206,7 +206,7 @@ const Header3 = ({ onMenuClick }) => {
                 onClick={access ? () => handleSubmit(adminId) : logoutHandler}
                 className="flex items-center gap-3 px-3 py-2.5 w-full rounded-lg hover:bg-slate-800/50 cursor-pointer"
               >
-                <i className="fa-solid fa-arrow-right-from-bracket w-5 text-center text-slate-400"></i>
+                <i className="fa-solid fa-arrow-right-from-bracket w-5 text-center text-slate-800"></i>
                 <span>Logout</span>
               </button>
             </div>
@@ -220,7 +220,7 @@ const Header3 = ({ onMenuClick }) => {
 
         {/* Logout Icon Button */}
         <button
-          className="w-10 h-10 flex items-center justify-center rounded-full bg-slate-800/50 text-slate-400 
+          className="w-10 h-10 flex items-center justify-center rounded-full bg-slate-800/50 text-slate-800 
                    hover:bg-red-500/20 hover:text-red-400 transition-colors duration-200 
                    border border-slate-700 cursor-pointer"
           title="Logout"

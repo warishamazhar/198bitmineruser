@@ -57,13 +57,13 @@ const AddFund = () => {
         </div>
 
         <div className="space-y-4">
-          {/* <div className="text-sm text-slate-400">
+          {/* <div className="text-sm text-slate-800">
             <span className="font-semibold text-white">
               Minimum Deposit: {getMoneySymbol()} 10
             </span>
           </div> */}
           <div>
-            <label className="text-sm text-slate-400 mb-2 block">
+            <label className="text-sm text-slate-800 mb-2 block">
               UserId or Wallet Address
             </label>
             <input
@@ -76,7 +76,7 @@ const AddFund = () => {
           </div>
 
           <div>
-            <label className="text-sm text-slate-400 mb-2 block">
+            <label className="text-sm text-slate-800 mb-2 block">
               Fund Amount ({getMoneySymbol()})
             </label>
             <input

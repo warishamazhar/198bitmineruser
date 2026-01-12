@@ -71,9 +71,11 @@ const RaiseTicket = () => {
     <div className="p-6 w-full">
       <div className="max-w-4xl mx-auto relative">
         {/* Background Effects */}
-        <div className="absolute inset-0 bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 rounded-3xl"></div>
-        <div className="absolute inset-0 bg-gradient-to-r from-blue-600/5 via-transparent to-cyan-600/5 rounded-3xl"></div>
-        <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-l from-blue-500/10 via-transparent to-transparent rounded-full blur-3xl"></div>
+        <div className="absolute inset-0 bg-gradient-to-br from-white via-blue-50 to-purple-50 rounded-3xl"></div>
+<div className="absolute inset-0 bg-gradient-to-r from-purple-200/40 via-transparent to-blue-200/40 rounded-3xl"></div>
+<div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-l from-purple-300/30 via-transparent to-transparent rounded-full blur-3xl"></div>
+
+       <div className="absolute inset-0 bg-gradient-to-r from-purple-200/40 via-transparent to-blue-200/40 rounded-3xl"></div><div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-l from-purple-300/30 via-transparent to-transparent rounded-full blur-3xl"></div>  <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-l from-blue-500/10 via-transparent to-transparent rounded-full blur-3xl"></div>
 
         <div className="relative border border-blue-800/30 shadow-2xl rounded-3xl p-8 hover:shadow-blue-500/10 transition-all duration-500 overflow-hidden">
           {/* Header Section */}
@@ -85,10 +87,11 @@ const RaiseTicket = () => {
               <div className="absolute -top-1 -right-1 w-4 h-4 bg-green-500 rounded-full border-2 border-slate-900 animate-pulse"></div>
             </div>
             <div className="flex-1">
-              <h2 className="text-3xl font-bold text-white mb-2">
-                Raise a Support Ticket
-              </h2>
-              <p className="text-slate-400 text-base">
+              <h2 className="text-3xl font-bold bg-gradient-to-r from-purple-600 to-blue-600 bg-clip-text text-transparent mb-2">
+  Raise a Support Ticket
+</h2>
+
+              <p className="text-slate-800 text-base">
                 Our dedicated support team is here to help you 24/7. We
                 typically respond within 2-4 hours.
               </p>
@@ -104,7 +107,7 @@ const RaiseTicket = () => {
                   <div className="font-semibold text-white text-sm">
                     Response Time
                   </div>
-                  <div className="text-xs text-slate-400">2-4 hours</div>
+                  <div className="text-xs text-slate-800">2-4 hours</div>
                 </div>
               </div>
             </div>
@@ -115,7 +118,7 @@ const RaiseTicket = () => {
                   <div className="font-semibold text-white text-sm">
                     Support Available
                   </div>
-                  <div className="text-xs text-slate-400">
+                  <div className="text-xs text-slate-800">
                     24/7 Live Support
                   </div>
                 </div>
@@ -128,7 +131,7 @@ const RaiseTicket = () => {
                   <div className="font-semibold text-white text-sm">
                     Resolution Rate
                   </div>
-                  <div className="text-xs text-slate-400">99.8% Success</div>
+                  <div className="text-xs text-slate-800">99.8% Success</div>
                 </div>
               </div>
             </div>
@@ -238,13 +241,13 @@ const RaiseTicket = () => {
                 </h3>
                 <div className="space-y-2 text-sm">
                   <div className="flex items-start gap-3">
-                    <span className="text-slate-400 min-w-20">Subject:</span>
+                    <span className="text-slate-800 min-w-20">Subject:</span>
                     <span className="text-white font-medium">
                       {formData.subject}
                     </span>
                   </div>
                   <div className="flex items-start gap-3">
-                    <span className="text-slate-400 min-w-20">Category:</span>
+                    <span className="text-slate-800 min-w-20">Category:</span>
                     <span className="text-cyan-400 font-medium">
                       {
                         complaintOptions.find(
@@ -295,7 +298,7 @@ const RaiseTicket = () => {
           <div className="mt-8 p-4 bg-slate-800/30 border border-slate-700/30 rounded-xl">
             <div className="flex items-start gap-3">
               <AlertCircle className="w-5 h-5 text-blue-400 flex-shrink-0 mt-0.5" />
-              <div className="text-sm text-slate-400">
+              <div className="text-sm text-slate-800">
                 <p className="mb-2">
                   <strong className="text-white">
                     Need immediate assistance?

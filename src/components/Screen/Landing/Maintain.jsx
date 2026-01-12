@@ -43,7 +43,7 @@ export default function Maintain() {
 
           {/* Thank you message */}
           <div className="text-center">
-            <p className="text-slate-400 text-sm mb-4">
+            <p className="text-slate-800 text-sm mb-4">
               Thank you for your patience — we'll be back soon with an improved experience.
             </p>
             

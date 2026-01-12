@@ -170,12 +170,12 @@ body {
 }
 
 /* Hero Specific Styles */
-.hero-glass {
+/* .hero-glass {
   background: var(--glass-bg);
   backdrop-filter: var(--glass-blur);
   border: 1px solid var(--glass-border);
   border-radius: 16px;
-}
+} */
 
 .hero-text-gradient {
   background: var(--gradient-gold-text);
@@ -293,10 +293,8 @@ body {
   padding: 1.5rem;
 }
 
-.sidebar {
-  background: var(--sidebar-bg);
-  border-right: 1px solid var(--border-color);
-}
+
+
 
 .header {
   background: var(--header-bg);
@@ -413,3 +411,77 @@ body {
   background: hsla(0, 84%, 60%, 0.1);
   border: 1px solid hsla(0, 84%, 60%, 0.3);
 }
+/* ================================
+   LIGHT THEME OVERRIDES
+================================ */
+
+.light {
+  /* Backgrounds */
+  --background-dark: #ffffff;      /* page bg */
+  --rich-black: #f8fafc;
+  --space-cadet: #ffffff;
+  --space-cadet-2: #ffffff;
+  --raisin-black: #ffffff;
+  --kobicha: #e5e7eb;
+  
+
+  /* Cards & Glass */
+  --card-bg: #ffffff;
+  --glass-bg: rgba(255, 255, 255, 0.8);
+  --glass-border: rgba(99, 102, 241, 0.25);
+
+  /* Sidebar & Header */
+  --sidebar-bg: #ffffff;
+  --header-bg: #ffffff;
+
+  /* Text */
+  --hero-text-primary: #111827;
+  --hero-text-secondary: #6b7280;
+  --text-light: #111827;
+  --text-muted: #6b7280;
+
+  /* Borders */
+  --border-color: #e5e7eb;
+
+  /* Gradients (softened) */
+  --hero-bg-gradient: linear-gradient(
+    135deg,
+    #ffffff 0%,
+    #f5f7ff 50%,
+    #ffffff 100%
+  );
+
+  --gradient-gold: linear-gradient(135deg, #8b5cf6, #6366f1);
+  --gradient-navy: linear-gradient(135deg, #eef2ff, #ffffff);
+  --gradient-gold-text: linear-gradient(135deg, #7c3aed, #111827, #2563eb);
+
+  /* Inputs */
+  --input-bg: #f9fafb;
+
+  /* Scrollbar */
+  --grid-color: rgba(0, 0, 0, 0.05);
+  --particle-color: rgba(99, 102, 241, 0.15);
+
+  /* Glow */
+  --glow-color: rgba(99, 102, 241, 0.35);
+}
+
+
+.light [class*="bg-gray"],
+.light [class*="bg-slate"],
+.light [class*="bg-neutral"] {
+  background-color: #ffffff !important;
+}
+
+.light [class*="text-gray"],
+.light [class*="text-slate"] {
+  color: #111827 !important;
+}
+.light input,
+.light .search,
+.light [type="search"] {
+  background-color: #ffffff !important;
+  border: 1px solid #e5e7eb !important;
+  color: #111827 !important;
+}
+

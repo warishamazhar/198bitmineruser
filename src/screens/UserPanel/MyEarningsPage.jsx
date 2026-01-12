@@ -140,7 +140,7 @@ const MyEarningsPage = () => {
     <div className="space-y-8 mt-6">
       <div>
         <h1 className="text-3xl font-bold text-white">My Earnings</h1>
-        <p className="text-slate-400 mt-1">
+        <p className="text-slate-800 mt-1">
           Track your earnings and view detailed transaction reports.
         </p>
       </div>

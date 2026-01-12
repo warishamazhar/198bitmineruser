@@ -281,7 +281,7 @@ const UserMatchingIncomeHistory = () => {
               </div>
 
               {/* Title */}
-              <h3 className="text-slate-400 text-sm font-medium mb-2">
+              <h3 className="text-slate-800 text-sm font-medium mb-2">
                 {card.title}
               </h3>
 

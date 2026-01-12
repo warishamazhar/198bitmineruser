@@ -9,7 +9,7 @@ import {
   AuthenticatedUserRouters,
   LandingRouters,
 } from "../../../constants/routes";
-import { MainContent } from "../../../constants/mainContent";
+// import { MainContent } from "../../../constants/mainContent";
 import { useState } from "react";
 import { Sparkles } from "lucide-react";
 
@@ -17,26 +17,23 @@ const NavLink = ({ to, icon, text, hasNotification = false, onClose }) => {
   return (
     <RouterNavLink
       to={to}
-      end={to === AuthenticatedUserRouters.DASHBOARD}
-      // end={true}
       onClick={onClose}
       className={({ isActive }) => `
-                flex items-center gap-4 px-4 py-3 rounded-lg relative
-                transition-all duration-200 ease-in-out pointer text-sm
-                ${
-                  isActive
-                    ? "text-white font-semibold bg-space-cadet-2/60"
-                    : "text-beaver hover:text-ecru hover:bg-space-cadet-2/40"
-                }
-            `}
+        flex items-center gap-4 px-4 py-3 rounded-lg relative
+        transition-all duration-200 ease-in-out text-sm
+        ${
+          isActive
+            ? "text-white font-semibold bg-space-cadet-2/60"
+            : "text-beaver hover:text-ecru hover:bg-space-cadet-2/40"
+        }
+      `}
     >
       {({ isActive }) => (
         <>
           {isActive && (
-            <span className="absolute left-0 top-2 bottom-2 w-1 bg-chamoisee rounded-r-full shadow shadow-chamoisee/50"></span>
+            <span className="absolute left-0 top-2 bottom-2 w-1 bg-chamoisee rounded-r-full" />
           )}
-
-          <i className={`${icon} w-5 text-center transition-colors`}></i>
+          <i className={`${icon} w-5 text-center`} />
           <span>{text}</span>
 
           {hasNotification && (
@@ -49,6 +46,7 @@ const NavLink = ({ to, icon, text, hasNotification = false, onClose }) => {
     </RouterNavLink>
   );
 };
+
 
 const SidebarDropdown = ({
   icon,
@@ -102,13 +100,14 @@ const Sidebar = ({ isOpen, onClose }) => {
   // }, [dispatch]);
   const role = useSelector((state) => state?.isLoggedUser?.role);
   // const role = "ADMIN";
-  const handleNavigate = (link) => {
-    if (role === "ADMIN") {
-      navigate(AuthenticatedAdminRouters.ADMIN_DASHBOARD);
-    } else if (role === "USER") {
-      navigate(AuthenticatedUserRouters.DASHBOARD);
-    }
-  };
+  const handleNavigate = () => {
+  if (role === "ADMIN") {
+    navigate("/admin");
+  } else {
+    navigate("/user");
+  }
+};
+
   return (
     <aside
       className={`
@@ -164,24 +163,25 @@ const Sidebar = ({ isOpen, onClose }) => {
       <nav className="flex-grow space-y-2 overflow-y-auto">
         {role === "USER" && (
           <>
-            <NavLink
-              to={AuthenticatedUserRouters.DASHBOARD}
-              icon="fa-solid fa-table-columns"
-              text="Dashboard"
-              onClose={() => {
-                onClose();
-                setOpenDropdown(null); // close all dropdowns on link click
-              }}
-            />
+           <NavLink
+  to="/user"
+  icon="fa-solid fa-table-columns"
+  text="Dashboard"
+  onClose={() => {
+    onClose();
+    setOpenDropdown(null);
+  }}
+/>
+
             <SidebarDropdown
-              id="my-team"
+              id="/user/my-team"
               icon="fa-solid fa-users"
               text="My Teams"
               openDropdown={openDropdown}
               setOpenDropdown={setOpenDropdown}
             >
               <NavLink
-                to={AuthenticatedUserRouters.MY_REFERRALS}
+                to="/user/my-direct"
                 icon="fa-solid fa-people-group"
                 text="My Direct"
                 onClose={() => {
@@ -190,7 +190,7 @@ const Sidebar = ({ isOpen, onClose }) => {
                 }}
               />
               <NavLink
-                to={AuthenticatedUserRouters.MY_TEAM}
+                to="/user/my-team"
                 icon="fa-solid fa-users"
                 text="My Downline"
                 onClose={() => {
@@ -209,7 +209,7 @@ const Sidebar = ({ isOpen, onClose }) => {
               />
             </SidebarDropdown>
             <NavLink
-              to={AuthenticatedUserRouters.AI_TRADE}
+              to="/user/ai-trade"
               icon="fa-solid fa-robot"
               text="AI Trade"
               onClose={() => {
@@ -225,7 +225,8 @@ const Sidebar = ({ isOpen, onClose }) => {
               setOpenDropdown={setOpenDropdown}
             >
               <NavLink
-                to={AuthenticatedUserRouters.INVEST}
+               to="/user/invest"
+
                 icon="fa-solid fa-piggy-bank"
                 text="Investment"
                 onClose={() => {
@@ -234,7 +235,9 @@ const Sidebar = ({ isOpen, onClose }) => {
                 }}
               />
               <NavLink
-                to={AuthenticatedUserRouters.REINVEST}
+                to="/user/reinvest"
+
+
                 icon="fa-solid fa-arrows-rotate"
                 text="Reinvestment"
                 onClose={() => {
@@ -243,7 +246,8 @@ const Sidebar = ({ isOpen, onClose }) => {
                 }}
               />
               <NavLink
-                to={AuthenticatedUserRouters.INVESTMENT_HISTORY}
+            to="/user/investment-history"
+
                 icon="fa-solid fa-piggy-bank"
                 text="Investment History"
                 onClose={() => {
@@ -294,8 +298,24 @@ const Sidebar = ({ isOpen, onClose }) => {
               openDropdown={openDropdown}
               setOpenDropdown={setOpenDropdown}
             >
+               {/* <NavLink to="/user" text="Dashboard" icon="fa-solid fa-table-columns" />
+               <NavLink to="/user/my-team" text="My Direct" />
+<NavLink to="/user/my-team" text="My Downline" />
+<NavLink to="/user/invest" text="Investment" />
+<NavLink to="/user/reinvest" text="Reinvestment" />
+<NavLink to="/user/investment-history" text="Investment History" />
+<NavLink to="/user/invest" text="Investment" />
+<NavLink to="/user/reinvest" text="Reinvestment" />
+<NavLink to="/user/investment-history" text="Investment History" />
+<NavLink to="/user/ai-trade" text="AI Trade" />
+<NavLink to="/user/wallet-deposit" text="Request Deposit" />
+<NavLink to="/user/wallet-history" text="Deposit History" />
+<NavLink to="/user/profile" text="Profile" /> */}
+
+
               <NavLink
-                to={AuthenticatedUserRouters.REQUEST_DEPOSIT}
+            to="/user/fund-transfer"
+
                 icon="fa-solid fa-wallet"
                 text="Request Deposit"
                 onClose={() => {
@@ -304,7 +324,8 @@ const Sidebar = ({ isOpen, onClose }) => {
                 }}
               />
               <NavLink
-                to={AuthenticatedUserRouters.DEPOSIT_WALLET_HISTORY}
+                to="/user/wallet-history"
+
                 icon="fa-solid fa-wallet"
                 text="Deposit History"
                 onClose={() => {
@@ -323,7 +344,7 @@ const Sidebar = ({ isOpen, onClose }) => {
               />
             </SidebarDropdown>
             <NavLink
-              to={AuthenticatedUserRouters.INVESTMENT_REPORT}
+              to="/user/investment-report" 
               icon="fa-solid fa-money-bill-transfer"
               text="Investment Report"
               onClose={() => {
@@ -366,7 +387,7 @@ const Sidebar = ({ isOpen, onClose }) => {
               setOpenDropdown={setOpenDropdown}
             >
               <NavLink
-                to={AuthenticatedUserRouters.WITHDRAW}
+                to="/user/withdraw"
                 icon="fa-solid fa-arrow-right-from-bracket"
                 text="Withdraw"
                 onClose={() => {
@@ -401,8 +422,9 @@ const Sidebar = ({ isOpen, onClose }) => {
               openDropdown={openDropdown}
               setOpenDropdown={setOpenDropdown}
             >
+              
               <NavLink
-                to={AuthenticatedUserRouters.INCOME_HISTORY}
+                to="/user/my-earning"
                 icon="fa-solid fa-dollar-sign"
                 text="Income History"
                 onClose={() => {
@@ -507,23 +529,35 @@ const Sidebar = ({ isOpen, onClose }) => {
                   setOpenDropdown(null);
                 }}
               />
+              {/* <NavLink to="/user/invest" text="Investment" />
+<NavLink to="/user/reinvest" text="Reinvestment" />
+<NavLink to="/user/investment-history" text="Investment History" />
+<NavLink to="/user/fund-transfer" text="User Fund Transfer" />
+<NavLink to="/user/fund-transfer-history" text="Fund Transfer History" />
+<NavLink to="/user/my-earning" text="Income History" />
+<NavLink to="/user/trading-income-history" text="Trading History" />
+<NavLink to="/user/level-income-history" text="Level Income" />
+<NavLink to="/user/dollar-bank" text="Dollar Bank" />
+<NavLink to="/user/dollar-bank-investments" text="My Investments" /> */}
+
             </SidebarDropdown>
-            <NavLink
-              to={AuthenticatedUserRouters.PROFILE}
-              icon="fa-solid fa-user"
-              text="Profile"
-              onClose={() => {
-                onClose();
-                setOpenDropdown(null); // close all dropdowns on link click
-              }}
-            />
+           <NavLink
+  to="/user/profile"
+  icon="fa-solid fa-user"
+  text="Profile"
+  onClose={() => {
+    onClose();
+    setOpenDropdown(null);
+  }}
+/>
+
           </>
         )}
 
         {role === "ADMIN" && (
           <>
             <NavLink
-              to={AuthenticatedAdminRouters.ADMIN_DASHBOARD}
+              // to={AuthenticatedAdminRouters.ADMIN_DASHBOARD}
               icon="fa-solid fa-table-columns"
               text="Dashboard"
               onClose={() => {

@@ -56,7 +56,7 @@ const UserFundTransfer = () => {
         <div className="bg-slate-900 border border-purple-700/30 rounded-2xl p-6 w-full max-w-md shadow-2xl relative">
           <button
             onClick={onClose}
-            className="absolute top-3 right-3 text-slate-400 hover:text-white transition"
+            className="absolute top-3 right-3 text-slate-800 hover:text-white transition"
           >
             <X className="w-5 h-5" />
           </button>
@@ -64,7 +64,7 @@ const UserFundTransfer = () => {
           <div className="text-center mb-5">
             <Shield className="w-10 h-10 text-purple-400 mx-auto mb-2" />
             <h3 className="text-xl font-bold text-white">OTP Verification</h3>
-            <p className="text-sm text-slate-400 mt-1">
+            <p className="text-sm text-slate-800 mt-1">
               Enter the 6-digit code sent to the registered device.
             </p>
           </div>
@@ -238,8 +238,8 @@ const UserFundTransfer = () => {
   return (
     <>
       <div className="max-w-2xl mx-auto">
-        <div className="relative bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 border border-blue-800/30 rounded-3xl p-8 shadow-2xl hover:shadow-blue-500/10 transition-all duration-500 overflow-hidden">
-          {/* Background Pattern */}
+       <div className="relative bg-gradient-to-br from-purple-50 via-white to-blue-50 border border-purple-200 rounded-3xl p-8 shadow-xl">
+
           <div className="absolute inset-0 bg-gradient-to-r from-blue-600/5 via-transparent to-purple-600/5"></div>
           <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-l from-purple-500/10 via-transparent to-transparent rounded-full blur-3xl"></div>
 
@@ -250,10 +250,11 @@ const UserFundTransfer = () => {
                 <ArrowRightLeft className="w-8 h-8 text-purple-400" />
               </div>
               <div>
-                <h2 className="text-3xl font-bold text-white mb-1">
+                <h2 className="text-3xl font-bold bg-gradient-to-r from-purple-600 to-blue-500 bg-clip-text text-transparent mb-1">
+
                   Fund Transfer
                 </h2>
-                <p className="text-slate-400">
+                <p className="text-slate-800">
                   Send funds to another user instantly
                 </p>
               </div>
@@ -265,10 +266,10 @@ const UserFundTransfer = () => {
             <div className="flex items-center gap-3">
               <Shield className="w-5 h-5 text-amber-400 flex-shrink-0" />
               <div>
-                <span className="text-amber-300 font-semibold">
+                <span className="text-amber-400 font-semibold">
                   Secure Transfer
                 </span>
-                <p className="text-amber-200/70 text-sm mt-1">
+                <p className="text-amber-600/70 text-sm mt-1">
                   All transfers are processed instantly with end-to-end
                   encryption and cannot be reversed
                 </p>
@@ -297,7 +298,7 @@ const UserFundTransfer = () => {
                   {copied ? (
                     <CheckCircle className="w-4 h-4 text-green-400" />
                   ) : (
-                    <Copy className="w-4 h-4 text-slate-400 group-hover:text-blue-400" />
+                    <Copy className="w-4 h-4 text-slate-800 group-hover:text-blue-400" />
                   )}
                 </button>
 
@@ -436,20 +437,20 @@ const UserFundTransfer = () => {
                 </h3>
                 <div className="space-y-3">
                   <div className="flex justify-between items-center">
-                    <span className="text-slate-400">To:</span>
+                    <span className="text-slate-800">To:</span>
                     <span className="text-blue-400 font-semibold">
                       @{formData.username}
                     </span>
                   </div>
                   <div className="flex justify-between items-center">
-                    <span className="text-slate-400">Amount:</span>
+                    <span className="text-slate-800">Amount:</span>
                     <span className="text-white font-bold text-xl">
                       {getMoneySymbol()}
                       {formatAmount(formData.amount)}
                     </span>
                   </div>
                   <div className="flex justify-between items-center">
-                    <span className="text-slate-400">Transfer Fee:</span>
+                    <span className="text-slate-800">Transfer Fee:</span>
                     <span className="text-green-400 font-semibold">
                       {getMoneySymbol()}0.00
                     </span>
@@ -510,7 +511,7 @@ const UserFundTransfer = () => {
           <div className="mt-6 p-4 bg-slate-800/30 border border-slate-700/30 rounded-xl">
             <div className="flex items-start gap-3">
               <AlertCircle className="w-5 h-5 text-amber-400 flex-shrink-0 mt-0.5" />
-              <div className="text-sm text-slate-400">
+              <div className="text-sm text-slate-800">
                 <p className="mb-2">
                   <strong className="text-white">Important:</strong> Fund
                   transfers are instant and cannot be reversed. Please verify

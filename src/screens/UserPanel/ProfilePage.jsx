@@ -46,7 +46,7 @@ const ProfilePage = () => {
     <div className="space-y-8">
       {/* <div>
                 <h1 className="text-3xl font-bold text-white">My Profile & Settings</h1>
-                <p className="text-slate-400 mt-1">Manage your account details, security, and preferences.</p>
+                <p className="text-slate-800 mt-1">Manage your account details, security, and preferences.</p>
             </div> */}
 
       <Tabs tabs={tabs} activeTab={activeTab} onTabClick={setActiveTab} />
@@ -97,10 +97,11 @@ const ProfileContent = ({ profileData, setProfileData }) => {
 
   return (
     <div className="space-y-8">
-      <h2 className="text-xl font-semibold text-white flex items-center gap-3">
-        <i className="fa-solid fa-user-edit text-blue-400"></i>Personal
-        Information
-      </h2>
+     <h2 className="text-xl font-semibold text-black flex items-center gap-3">
+  <i className="fa-solid fa-user-edit text-purple-400"></i>
+  Personal Information
+</h2>
+
       <div className="flex items-center gap-6 pb-6 border-b border-slate-700/50">
         <img
           src={profileData?.picture}
@@ -118,27 +119,27 @@ const ProfileContent = ({ profileData, setProfileData }) => {
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div>
-          <label className="text-sm text-slate-400 mb-2 block">UserID</label>
+          <label className="text-sm text-slate-800 mb-2 block">UserID</label>
           <input
             type="text"
             value={profileData?.id}
             readOnly
-            className="w-full bg-slate-900/80 border border-slate-700 rounded-lg py-2.5 px-3 text-slate-400 cursor-not-allowed"
+            className="w-full bg-slate-900/80 border border-slate-700 rounded-lg py-2.5 px-3 text-slate-800 cursor-not-allowed"
           />
         </div>
         <div>
-          <label className="text-sm text-slate-400 mb-2 block">Full Name</label>
+          <label className="text-sm text-slate-800 mb-2 block">Full Name</label>
           <input
             type="text"
             name="username"
             value={profileData?.username}
             onChange={handleInputChange}
             readOnly
-            className="w-full bg-slate-900/80 border border-slate-700 rounded-lg py-2.5 px-3 text-slate-400 cursor-not-allowed"
+            className="w-full bg-slate-900/80 border border-slate-700 rounded-lg py-2.5 px-3 text-slate-800 cursor-not-allowed"
           />
         </div>
         <div>
-          <label className="text-sm text-slate-400 mb-2 block">
+          <label className="text-sm text-slate-800 mb-2 block">
             Email Address
           </label>
           <input
@@ -147,11 +148,11 @@ const ProfileContent = ({ profileData, setProfileData }) => {
             value={profileData?.email}
             onChange={handleInputChange}
             readOnly
-            className="w-full bg-slate-900/80 border border-slate-700 rounded-lg py-2.5 px-3 text-slate-400 cursor-not-allowed"
+            className="w-full bg-slate-900/80 border border-slate-700 rounded-lg py-2.5 px-3 text-slate-800 cursor-not-allowed"
           />
         </div>
         <div>
-          <label className="text-sm text-slate-400 mb-2 block">
+          <label className="text-sm text-slate-800 mb-2 block">
             Country Code
           </label>
           <input
@@ -160,11 +161,11 @@ const ProfileContent = ({ profileData, setProfileData }) => {
             value={profileData?.countryCode}
             onChange={handleInputChange}
             readOnly
-            className="w-full bg-slate-900/80 border border-slate-700 rounded-lg py-2.5 px-3 text-slate-400 cursor-not-allowed"
+            className="w-full bg-slate-900/80 border border-slate-700 rounded-lg py-2.5 px-3 text-slate-800 cursor-not-allowed"
           />
         </div>
         <div>
-          <label className="text-sm text-slate-400 mb-2 block">
+          <label className="text-sm text-slate-800 mb-2 block">
             Mobile Number
           </label>
           <input
@@ -173,11 +174,11 @@ const ProfileContent = ({ profileData, setProfileData }) => {
             value={profileData?.mobile}
             onChange={handleInputChange}
             readOnly
-            className="w-full bg-slate-900/80 border border-slate-700 rounded-lg py-2.5 px-3 text-slate-400 cursor-not-allowed"
+            className="w-full bg-slate-900/80 border border-slate-700 rounded-lg py-2.5 px-3 text-slate-800 cursor-not-allowed"
           />
         </div>
         <div>
-          <label className="text-sm text-slate-400 mb-2 block">
+          <label className="text-sm text-slate-800 mb-2 block">
             Country Name
           </label>
           <input
@@ -186,11 +187,11 @@ const ProfileContent = ({ profileData, setProfileData }) => {
             value={profileData?.country}
             onChange={handleInputChange}
             readOnly
-            className="w-full bg-slate-900/80 border border-slate-700 rounded-lg py-2.5 px-3 text-slate-400 cursor-not-allowed"
+            className="w-full bg-slate-900/80 border border-slate-700 rounded-lg py-2.5 px-3 text-slate-800 cursor-not-allowed"
           />
         </div>
         <div>
-          <label className="text-sm text-slate-400 mb-2 block">
+          <label className="text-sm text-slate-800 mb-2 block">
             Wallet Address
           </label>
           <div className="relative">
@@ -198,7 +199,7 @@ const ProfileContent = ({ profileData, setProfileData }) => {
               type="text"
               value={profileData?.walletAddress}
               readOnly
-              className="w-full bg-slate-900/80 border border-slate-700 rounded-lg py-2.5 pl-3 pr-10 text-slate-400 cursor-not-allowed"
+              className="w-full bg-slate-900/80 border border-slate-700 rounded-lg py-2.5 pl-3 pr-10 text-slate-800 cursor-not-allowed"
             />
             <button
               className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-white"
@@ -220,12 +221,12 @@ const ProfileContent = ({ profileData, setProfileData }) => {
 const SecurityContent = () => (
   <div className="space-y-8">
     <div>
-      <h2 className="text-xl font-semibold text-white flex items-center gap-3">
+      <h2 className="text-xl font-semibold text-black flex items-center gap-3">
         <i className="fa-solid fa-key text-blue-400"></i>Change Password
       </h2>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-4">
         <div>
-          <label className="text-sm text-slate-400 mb-2 block">
+          <label className="text-sm text-slate-800 mb-2 block">
             Current Password
           </label>
           <input
@@ -235,13 +236,13 @@ const SecurityContent = () => (
           />
         </div>
         <div>
-          <label className="text-sm text-slate-400 mb-2 block">
+          <label className="text-sm text-slate-800 mb-2 block">
             New Password
           </label>
           <input
             type="password"
             placeholder="••••••••"
-            className="w-full bg-slate-900/50 border border-slate-700 rounded-lg py-2.5 px-3 text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="w-full bg-slate-900/50 border border-slate-700 rounded-lg py-2.5 px-3 text-black focus:outline-none focus:ring-2 focus:ring-blue-500"
           />
         </div>
       </div>
@@ -275,9 +276,9 @@ const ShareContent = ({ referralLink }) => {
 
   return (
     <div className="space-y-8">
-      <h2 className="text-xl font-semibold text-white flex items-center gap-3">
-        <i className="fa-solid fa-share-alt text-blue-400"></i>Share Your
-        Profile
+      <h2 className="text-xl font-semibold text-black flex items-center gap-3">
+        <i className="fa-solid fa-share-alt text-blue-400"></i>
+        Share Your Profile
       </h2>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
         <div ref={qrRef} className="text-center flex flex-col items-center">
@@ -293,7 +294,7 @@ const ShareContent = ({ referralLink }) => {
         </div>
         <div className="space-y-6">
           <div>
-            <label className="text-sm text-slate-400 mb-2 block">
+            <label className="text-sm text-slate-800 mb-2 block">
               Your Unique Referral Link
             </label>
             <div className="relative">
@@ -316,7 +317,7 @@ const ShareContent = ({ referralLink }) => {
             </div>
           </div>
           <div>
-            <p className="text-sm text-slate-400 mb-2 block">
+            <p className="text-sm text-slate-800 mb-2 block">
               Share directly on social media
             </p>
             <div className="flex gap-4">
@@ -324,25 +325,25 @@ const ShareContent = ({ referralLink }) => {
                 url={referralLink}
                 title="Join me on Oxytrade!"
               >
-                <i className="fab fa-twitter text-3xl text-slate-400 hover:text-sky-400 transition-colors"></i>
+                <i className="fab fa-twitter text-3xl text-slate-800 hover:text-sky-400 transition-colors"></i>
               </TwitterShareButton>
               <TelegramShareButton
                 url={referralLink}
                 title="Join me on Oxytrade!"
               >
-                <i className="fab fa-telegram text-3xl text-slate-400 hover:text-sky-500 transition-colors"></i>
+                <i className="fab fa-telegram text-3xl text-slate-800 hover:text-sky-500 transition-colors"></i>
               </TelegramShareButton>
               <WhatsappShareButton
                 url={referralLink}
                 title="Join me on Oxytrade!"
               >
-                <i className="fab fa-whatsapp text-3xl text-slate-400 hover:text-green-500 transition-colors"></i>
+                <i className="fab fa-whatsapp text-3xl text-slate-800 hover:text-green-500 transition-colors"></i>
               </WhatsappShareButton>
               <button
                 title="Join me on Oxytrade!"
                 onClick={() => shareReferralCode(referralLink)}
               >
-                <i className="fa-solid fa-ellipsis text-3xl text-slate-400 hover:text-green-500 transition-colors"></i>
+                <i className="fa-solid fa-ellipsis text-3xl text-slate-800 hover:text-green-500 transition-colors"></i>
                 
               </button>
             </div>

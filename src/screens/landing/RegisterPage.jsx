@@ -57,7 +57,8 @@ const RegisterPage = () => {
   };
 
   const handleNavigate = () => {
-    navigate(AuthenticatedUserRouters.DASHBOARD);
+   navigate("/user");
+
   };
 
   const validate = () => {

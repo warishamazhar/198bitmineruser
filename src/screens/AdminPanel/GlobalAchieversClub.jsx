@@ -337,7 +337,7 @@ const GlobalAchieversClub = () => {
             </div>
 
             {/* Date */}
-            <div className="flex items-center gap-2 mb-6 text-slate-400">
+            <div className="flex items-center gap-2 mb-6 text-slate-800">
               <Calendar className="w-4 h-4" />
               <span className="text-xs">
                 Created:{" "}
@@ -402,7 +402,7 @@ const GlobalAchieversClub = () => {
             <h2 className="text-xl font-bold text-white mb-4">Edit User</h2>
             <form onSubmit={handleEditSubmit} className="space-y-4">
               <div className="space-y-2">
-                <span className="text-slate-400 text-sm">Title</span>
+                <span className="text-slate-800 text-sm">Title</span>
                 <input
                   type="text"
                   name="title"
@@ -413,7 +413,7 @@ const GlobalAchieversClub = () => {
                 />
               </div>
               <div className="space-y-2">
-                <span className="text-slate-400 text-sm">Investment</span>
+                <span className="text-slate-800 text-sm">Investment</span>
                 <input
                   type="text"
                   name="investment"
@@ -424,7 +424,7 @@ const GlobalAchieversClub = () => {
                 />
               </div>
               <div className="space-y-2">
-                <span className="text-slate-400 text-sm">Percentage</span>
+                <span className="text-slate-800 text-sm">Percentage</span>
                 <input
                   type="text"
                   name="percentage"

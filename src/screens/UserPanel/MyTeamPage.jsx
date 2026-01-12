@@ -30,13 +30,13 @@ const TeamMemberTable = ({ members, title, teamColor, totalBusiness }) => {
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div>
             <h3 className="text-xl font-bold text-white">{title}</h3>
-            <p className="text-slate-400 text-sm mt-1">
+            <p className="text-slate-800 text-sm mt-1">
               Total Members: <span className="text-white font-semibold">{members?.length || 0}</span>
             </p>
           </div>
           <div className="flex items-center gap-2 bg-slate-800/60 px-4 py-2 rounded-xl">
             <i className="fa-solid fa-chart-line text-emerald-400"></i>
-            <span className="text-slate-400 text-sm">Total Business:</span>
+            <span className="text-slate-800 text-sm">Total Business:</span>
             <span className="text-emerald-400 font-bold">
               $<NumberFormatCommas value={totalBusiness || 0} decimalScale={2} />
             </span>
@@ -48,7 +48,7 @@ const TeamMemberTable = ({ members, title, teamColor, totalBusiness }) => {
       <div className="overflow-x-auto">
         <table className="w-full">
           <thead>
-            <tr className="bg-slate-800/40 text-slate-400 text-sm">
+            <tr className="bg-slate-800/40 text-slate-800 text-sm">
               <th className="text-left px-4 py-3 font-medium">#</th>
               <th className="text-left px-4 py-3 font-medium">User</th>
               <th className="text-left px-4 py-3 font-medium">Level</th>
@@ -64,7 +64,7 @@ const TeamMemberTable = ({ members, title, teamColor, totalBusiness }) => {
                   key={member._id || index} 
                   className="border-b border-slate-700/40 hover:bg-slate-800/30 transition-colors"
                 >
-                  <td className="px-4 py-3 text-slate-400">
+                  <td className="px-4 py-3 text-slate-800">
                     {startIndex + index + 1}
                   </td>
                   <td className="px-4 py-3">
@@ -76,7 +76,7 @@ const TeamMemberTable = ({ members, title, teamColor, totalBusiness }) => {
                       />
                       <div>
                         <p className="font-semibold text-white">{member.username || "N/A"}</p>
-                        <p className="text-xs text-slate-400">
+                        <p className="text-xs text-slate-800">
                           {maskWalletAddress(member.walletAddress) || "No wallet"}
                         </p>
                       </div>
@@ -104,7 +104,7 @@ const TeamMemberTable = ({ members, title, teamColor, totalBusiness }) => {
                       {member.active?.isActive ? "Active" : "Inactive"}
                     </span>
                   </td>
-                  <td className="px-4 py-3 text-slate-400 text-sm">
+                  <td className="px-4 py-3 text-slate-800 text-sm">
                     {member.createdAt ? moment(member.createdAt).format("DD MMM YYYY") : "N/A"}
                   </td>
                 </tr>
@@ -114,7 +114,7 @@ const TeamMemberTable = ({ members, title, teamColor, totalBusiness }) => {
                 <td colSpan="6" className="px-4 py-12 text-center">
                   <div className="flex flex-col items-center gap-2">
                     <i className="fa-solid fa-users-slash text-4xl text-slate-600"></i>
-                    <p className="text-slate-400">No team members found</p>
+                    <p className="text-slate-800">No team members found</p>
                   </div>
                 </td>
               </tr>
@@ -145,7 +145,7 @@ const StatCard = ({ icon, label, value, color, subValue }) => (
         <i className={`fa-solid ${icon} text-xl`}></i>
       </div>
       <div>
-        <p className="text-slate-400 text-sm">{label}</p>
+        <p className="text-slate-800 text-sm">{label}</p>
         <p className="text-white font-bold text-xl">{value}</p>
         {subValue && (
           <p className="text-slate-500 text-xs">{subValue}</p>
@@ -259,11 +259,11 @@ const MyTeamPage = () => {
       {/* Page Header */}
       <div className="flex flex-col md:flex-row justify-between md:items-center gap-4">
         <div>
-          <h1 className="text-2xl md:text-3xl font-bold text-white flex items-center gap-3">
+          <h1 className="text-2xl md:text-3xl font-bold text-blue-400 flex items-center gap-3">
             <i className="fa-solid fa-sitemap text-blue-500"></i>
             My Team
           </h1>
-          <p className="text-slate-400 mt-1">
+          <p className="text-slate-800 mt-1">
             View your team members divided by business performance
           </p>
           {teamData?.summary?.lastShuffledAt && (
@@ -327,7 +327,7 @@ const MyTeamPage = () => {
             className={`flex items-center gap-2 px-4 py-2.5 rounded-lg font-medium transition-all duration-200 ${
               activeTab === tab.id
                 ? `${tab.color} text-white shadow-lg`
-                : "text-slate-400 hover:text-white hover:bg-slate-800/50"
+                : "text-slate-800 hover:text-white hover:bg-slate-800/50"
             }`}
           >
             <i className={`fa-solid ${tab.icon}`}></i>
@@ -354,7 +354,7 @@ const MyTeamPage = () => {
               } text-2xl`}></i>
               <div>
                 <h3 className="font-bold text-white">{getTabTitle()}</h3>
-                <p className="text-slate-400 text-sm">
+                <p className="text-slate-800 text-sm">
                   {activeTab === "teamA" && "Your direct referral with the highest business volume and their downlines"}
                   {activeTab === "teamB" && "Your direct referral with the second highest business volume and their downlines"}
                   {activeTab === "teamC" && "All other direct referrals and their downlines"}
@@ -363,7 +363,7 @@ const MyTeamPage = () => {
             </div>
             {activeTab === "teamA" && teamData?.teamA?.directReferral && (
               <div className="flex items-center gap-2 bg-slate-900/50 px-3 py-2 rounded-lg">
-                <span className="text-slate-400 text-sm">Leader:</span>
+                <span className="text-slate-800 text-sm">Leader:</span>
                 <span className="text-amber-400 font-semibold">
                   {teamData.teamA.directReferral.username}
                 </span>
@@ -371,7 +371,7 @@ const MyTeamPage = () => {
             )}
             {activeTab === "teamB" && teamData?.teamB?.directReferral && (
               <div className="flex items-center gap-2 bg-slate-900/50 px-3 py-2 rounded-lg">
-                <span className="text-slate-400 text-sm">Leader:</span>
+                <span className="text-slate-800 text-sm">Leader:</span>
                 <span className="text-slate-300 font-semibold">
                   {teamData.teamB.directReferral.username}
                 </span>
@@ -397,7 +397,7 @@ const MyTeamPage = () => {
             <p className="text-slate-300 text-sm">
               <span className="font-semibold text-white">Team Shuffling:</span> Teams are automatically reshuffled every Monday at 3:00 AM IST based on the current business volume of your direct referrals.
             </p>
-            <ul className="mt-2 text-slate-400 text-sm space-y-1">
+            <ul className="mt-2 text-slate-800 text-sm space-y-1">
               <li className="flex items-center gap-2">
                 <i className="fa-solid fa-crown text-amber-400 w-4"></i>
                 <span><strong className="text-amber-400">Team A</strong> - Direct referral with highest investment/business</span>

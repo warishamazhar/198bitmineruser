@@ -206,7 +206,7 @@ const DollarBank = () => {
               ? "bg-green-500/20 text-green-400 border border-green-500/30"
               : row?.status === "Matured"
               ? "bg-yellow-500/20 text-yellow-400 border border-yellow-500/30"
-              : "bg-slate-500/20 text-slate-400 border border-slate-500/30"
+              : "bg-slate-500/20 text-slate-800 border border-slate-500/30"
           }`}
         >
           {row?.status}
@@ -241,7 +241,7 @@ const DollarBank = () => {
       header: "User Withdrawn Count",
       accessor: "withdrawnCount",
       cell: (row) => (
-        <span className="font-medium text-slate-400">{row?.withdrawnCount}</span>
+        <span className="font-medium text-slate-800">{row?.withdrawnCount}</span>
       ),
     },
   ];
@@ -255,7 +255,7 @@ const DollarBank = () => {
         </div>
         <div>
           <h1 className="text-3xl font-bold text-white">Dollar Bank Management</h1>
-          <p className="text-slate-400 mt-1">
+          <p className="text-slate-800 mt-1">
             View summary and manage all Dollar Bank investments
           </p>
         </div>
@@ -279,7 +279,7 @@ const DollarBank = () => {
           <div className="p-4 bg-gradient-to-r from-blue-500/10 to-cyan-500/10 border border-blue-500/20 rounded-xl">
             <div className="flex items-center gap-2 mb-2">
               <TrendingUp className="w-5 h-5 text-blue-400" />
-              <span className="text-sm text-slate-400">Matured Investments</span>
+              <span className="text-sm text-slate-800">Matured Investments</span>
             </div>
             <p className="text-2xl font-bold text-white">
               {Number(summary?.maturedInvestments ?? 0)}
@@ -288,7 +288,7 @@ const DollarBank = () => {
           <div className="p-4 bg-gradient-to-r from-green-500/10 to-emerald-500/10 border border-green-500/20 rounded-xl">
             <div className="flex items-center gap-2 mb-2">
               <CheckCircle className="w-5 h-5 text-green-400" />
-              <span className="text-sm text-slate-400">Withdrawn Investments</span>
+              <span className="text-sm text-slate-800">Withdrawn Investments</span>
             </div>
             <p className="text-2xl font-bold text-white">
               {Number(summary?.withdrawnInvestments ?? 0)}
@@ -297,7 +297,7 @@ const DollarBank = () => {
           <div className="p-4 bg-gradient-to-r from-yellow-500/10 to-amber-500/10 border border-yellow-500/20 rounded-xl">
             <div className="flex items-center gap-2 mb-2">
               <Calendar className="w-5 h-5 text-yellow-400" />
-              <span className="text-sm text-slate-400">Matured But Not Withdrawn</span>
+              <span className="text-sm text-slate-800">Matured But Not Withdrawn</span>
             </div>
             <p className="text-2xl font-bold text-white">
               {Number(summary?.maturedButNotWithdrawn ?? 0)}
@@ -306,7 +306,7 @@ const DollarBank = () => {
           <div className="p-4 bg-gradient-to-r from-purple-500/10 to-pink-500/10 border border-purple-500/20 rounded-xl">
             <div className="flex items-center gap-2 mb-2">
               <DollarSign className="w-5 h-5 text-purple-400" />
-              <span className="text-sm text-slate-400">Matured Not Withdrawn Total</span>
+              <span className="text-sm text-slate-800">Matured Not Withdrawn Total</span>
             </div>
             <p className="text-2xl font-bold text-white">
               $ {formatAmount(summary?.maturedButNotWithdrawnTotal)}

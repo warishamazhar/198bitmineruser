@@ -94,13 +94,14 @@ const SideBar = () => {
 
     return (
       <div
-        className={`flex items-center ${
+        className={`w-full min-h-[44px] flex items-center ${
           sideToggle ? "" : "justify-center"
         } gap-3 text-sm py-2 px-6 rounded-r-xl cursor-pointer
       ${
-        isActive
-          ? "user-active-link text-white font-semibold"
-          : "primary-text hover:text-white user-active-link"
+       isActive
+  ? "bg-gradient-to-r from-purple-100 to-blue-200 text-gray-700 font-semibold"
+  : "text-gray-500 hover:text-purple-600"
+
       }`}
         onClick={() => {
           if (onClick) onClick();
@@ -110,7 +111,8 @@ const SideBar = () => {
           }
         }}
       >
-        <span className="p-1 rounded bg-[var(--color-light-gray)] text-white">
+       <span className="p-1 rounded bg-purple-100 text-purple-600">
+
           {icon}
         </span>
         {sideToggle && <span className="text-xs">{label}</span>}
@@ -147,9 +149,10 @@ const SideBar = () => {
             sideToggle ? "justify-between" : "justify-center"
           } items-center py-2 px-6 cursor-pointer text-sm rounded-r-xl
           ${
-            isChildActive
-              ? "user-active-link text-white font-semibold" // highlight parent if child active
-              : "hover:text-white"
+          isChildActive
+  ? "bg-gradient-to-r from-purple-500 to-blue-500 text-grey-400 font-semibold"
+  : "text-gray-700 hover:text-purple-600"
+
           }`}
           onClick={() => {
             if (!sideToggle && !isSmallScreen()) {
@@ -195,8 +198,10 @@ const SideBar = () => {
                 className={`flex items-center gap-2 py-1.5 cursor-pointer transition 
                 ${
                   isActive
-                    ? "font-semibold text-[#018DF3]"
-                    : "text-gray-400 hover:text-[var(--primary-color)]"
+  ? "bg-gradient-to-r from-purple-500 to-blue-500 text-grey-400 font-semibold shadow"
+  : "text-gray-500 hover:text-purple-600"
+
+
                 }`}
               >
                 <span
@@ -217,10 +222,11 @@ const SideBar = () => {
 
   return (
     <div
-      className={`fixed lg:top-50 lg:left-1 top-0 left-0 lg:h-[100vh] h-screen transition-all duration-300 ease-in-out bg-user-sidebar text-white flex flex-col lg:z-0 z-50 justify-between font-nunito hide-scrollbar rounded-md 
-    ${sideToggle ? "w-[250px] translate-x-0" : "w-[70px] -translate-x-full"}
-    lg:translate-x-0 lg:sticky shadow-lg border-1`}
-    >
+  className={`sidebar fixed top-0 left-0 h-screen z-[9999]
+  flex flex-col transition-all duration-300
+  ${sideToggle ? "w-[250px]" : "w-[70px]"}`}
+  style={{ backgroundColor: "#ffffff" }}
+>
       {/* Close Button */}
       <div
         className="absolute top-2 right-5 lg:hidden cursor-pointer"
@@ -232,17 +238,21 @@ const SideBar = () => {
       </div>
 
       {/* Logo Section - fixed at the top */}
-      <div className="flex gap-3 items-center lg:my-2 mb-2 mt-4 justify-center relative after:h-[1px] after:w-full after:bg-black after:absolute after:bottom-0 after:left-0">
+      <div className="flex gap-3 items-center lg:my-2 mb-2 mt-4 justify-center relative after:h-[1px] after:w-full after:bg-purple-200
+ after:absolute after:bottom-0 after:left-0">
         <img
           src="https://yumekoai.world/assets/yumeko-logo-white-Cfdj20CD.png"
           alt="Logo"
           className={`rounded ${
             sideToggle ? "w-14 mb-2" : "scale-[0.8]"
           } cursor-pointer border-1 border-[--primary-color]`}
-          onClick={() => navigate(AuthenticatedUserRouters.DASHBOARD)}
+          onClick={() => navigate("/user")}
         />
         <div className={`flex flex-col ${!sideToggle && "hidden"} text-sm`}>
-          <p className="font-bold text-[--primary-color]">Hi, ADMIN</p>
+         <p className="font-bold bg-gradient-to-r from-purple-600 to-blue-600 bg-clip-text text-grey">
+  Hi, ADMIN
+</p>
+
           <p className="font-light font-xs">MYCKRA Affiliates</p>
         </div>
       </div>
@@ -252,7 +262,7 @@ const SideBar = () => {
         <NavItem
           icon={<RiHome7Fill size={20} />}
           label="Dashboard"
-          router={AuthenticatedUserRouters.DASHBOARD}
+          router="/user"
         />
         <DropdownMenu
           icon={<FaUsers size={20} />}
@@ -262,21 +272,21 @@ const SideBar = () => {
           items={[
             {
               label: "All Affiliates",
-              route: AuthenticatedUserRouters.DASHBOARD,
+              route: "/user",
             },
             {
               label: "Active Affiliates",
-              route: AuthenticatedUserRouters.DASHBOARD,
+              route: "/user",
             },
             {
               label: "Inactive Affiliates",
-              route: AuthenticatedUserRouters.DASHBOARD,
+              route: "/user",
             },
             {
               label: "Affiliate Requests",
-              route: AuthenticatedUserRouters.DASHBOARD,
+              route:"/user" ,
             },
-            { label: "Downline", route: AuthenticatedUserRouters.DASHBOARD },
+            { label: "Downline", route: "/user" },
           ]}
           mainRoute={AuthenticatedUserRouters.DASHBOARDT}
         />

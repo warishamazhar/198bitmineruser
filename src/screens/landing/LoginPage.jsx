@@ -62,7 +62,12 @@ const LoginPage = () => {
           text: "You have logged in successfully",
           timer: 3000,
         }).then(() => {
-          navigate(AuthenticatedUserRouters.DASHBOARD);
+          if (response.data.role === "ADMIN") {
+  navigate("/admin");
+} else {
+  navigate("/user");
+}
+
         });
       } else {
         toast.error(response?.message || "Something went wrong");
@@ -103,7 +108,12 @@ const LoginPage = () => {
           text: "You have logged in successfully",
           timer: 3000,
         }).then(() => {
-          navigate(AuthenticatedUserRouters.DASHBOARD);
+          if (response.data.role === "ADMIN") {
+  navigate("/admin");
+} else {
+  navigate("/user");
+}
+
         });
       } else {
         toast.error(response?.message || "Something went wrong");
@@ -154,7 +164,7 @@ const LoginPage = () => {
 
           {/* Title */}
           <div className="space-y-2">
-            <h1 className="text-3xl font-bold text-ecru">Welcome Back</h1>
+            <h1 className="text-3xl font-bold text-ecru text-black">Welcome Back</h1>
             <p className="text-beaver text-sm">
               Sign in to access your 198 BIT MINER account
             </p>

@@ -12,13 +12,13 @@ const Tabs = ({ tabs, activeTab, onTabClick }) => {
                             flex items-center gap-2 px-1 sm:px-3 py-3 font-semibold border-b-2 
                             transition-colors whitespace-nowrap 
                             ${activeTab === tab.id 
-                                ? 'border-blue-500 text-white' 
-                                : 'border-transparent text-slate-400 hover:text-white'
+                                ? 'border-blue-500 text-black' 
+                                : 'border-transparent text-slate-800 hover:text-white'
                             }
                         `}
                     >
                         <i className={`fa-solid ${tab.icon}`}></i>
-                        <span className="hidden sm:inline">{tab.label}</span>
+                        <span className=" text-gray-900 hidden sm:inline">{tab.label}</span>
                     </button>
                 ))}
             </nav>

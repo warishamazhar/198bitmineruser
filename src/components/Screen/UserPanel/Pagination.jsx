@@ -40,7 +40,7 @@ const Pagination = ({ totalPages, currentPage, onPageChange }) => {
                 // If the item is an ellipsis, render a non-clickable span
                 if (typeof page === 'string') {
                     return (
-                        <span key={`ellipsis-${index}`} className="w-10 h-10 flex items-center justify-center text-slate-400">
+                        <span key={`ellipsis-${index}`} className="w-10 h-10 flex items-center justify-center text-slate-800">
                             ...
                         </span>
                     );

@@ -82,8 +82,8 @@ const UserActivityProgress = ({ totalInvestment = 0 }) => {
   const nextColors = getColorClasses(nextLevelData?.color);
 
   return (
-    <div className=" rounded-3xl shadow-2xl hover:shadow-glow transition-all duration-500">
-      {/* Header Section */}
+   <div className="bg-white rounded-3xl shadow-xl transition-all duration-500">
+
       <div className="flex items-center justify-between mb-8">
         <div className="flex items-center gap-4">
           <div className={`p-3 rounded-2xl border ${currentColors.border} shadow-lg ${currentColors.glow} ${currentColors.bg}`}>
@@ -130,7 +130,8 @@ const UserActivityProgress = ({ totalInvestment = 0 }) => {
       </div>
 
       {/* Level Progress Section */}
-      <div className="hero-glass border border-glass-border p-6 rounded-2xl mb-6">
+     <div className="bg-white border border-gray-200 p-6 rounded-2xl mb-6">
+
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-3">
             <div className={`p-2 rounded-lg border ${currentColors.border} ${currentColors.bg}`}>
@@ -157,7 +158,7 @@ const UserActivityProgress = ({ totalInvestment = 0 }) => {
 
         {/* Progress Bar for 2.5x Goal */}
         <div className="relative mb-4">
-          <div className="w-full bg-space-cadet/50 rounded-full h-4 overflow-hidden">
+          <div className="w-full bg-gray-200 rounded-full h-4 overflow-hidden">
             <div 
               className="h-full bg-gold-gradient rounded-full transition-all duration-1000 ease-out relative overflow-hidden"
               style={{ width: `${progressPercentage}%` }}
@@ -173,7 +174,8 @@ const UserActivityProgress = ({ totalInvestment = 0 }) => {
         </div>
 
         {/* Investment Needed for 2.5x Goal */}
-        <div className="flex items-center justify-center gap-2 p-4 bg-chamoisee/20 rounded-xl border border-chamoisee/30">
+        <div className="flex items-center justify-center gap-2 p-4 bg-purple-50 rounded-xl border border-purple-200">
+
           <Target className="w-5 h-5 text-chamoisee" />
           <span className="text-hero-primary font-semibold">
             Invest <span className="text-chamoisee font-bold">${Number(amountToGoal || 0).toLocaleString()}</span> more to reach 2.5x goal (${Number(investmentGoal || 0).toLocaleString()})

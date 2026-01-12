@@ -259,7 +259,7 @@ const AiTrade = () => {
                     <h2 className="text-xl font-semibold text-white">
                       {selectedCoin.name} ({selectedCoin.symbol.toUpperCase()})
                     </h2>
-                    <p className="text-sm text-slate-400">
+                    <p className="text-sm text-slate-800">
                       Last {activeTimeframeLabel}
                     </p>
                   </div>

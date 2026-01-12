@@ -76,7 +76,7 @@ const LiveMarketChart = ({ coinId, days = 30 }) => {
         }
     };
     
-    if (isLoading) return <div className="h-[350px] flex items-center justify-center text-slate-400">Loading Chart...</div>;
+    if (isLoading) return <div className="h-[350px] flex items-center justify-center text-slate-800">Loading Chart...</div>;
     if (error) return <div className="h-[350px] flex items-center justify-center text-red-400">Error: {error}</div>;
 
     return <ReactApexChart options={options} series={series} type="candlestick" height={350} />;

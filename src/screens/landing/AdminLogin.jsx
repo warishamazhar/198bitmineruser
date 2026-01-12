@@ -42,7 +42,7 @@ const AdminLogin = () => {
           text: "You have logged in successfully",
           timer: 3000,
         }).then(() => {
-          navigate(AuthenticatedUserRouters.DASHBOARD);
+          navigate("/admin");
         });
       } else {
         toast.error(response?.message || "Something went wrong");
@@ -84,7 +84,7 @@ const AdminLogin = () => {
           <h1 className="text-3xl font-bold text-white mb-2">Admin Login</h1>
           <div className="space-y-5">
             <div>
-              <label className="text-sm text-start text-slate-400 mb-2 block">
+              <label className="text-sm text-start text-slate-800 mb-2 block">
                 Email
               </label>
               <input
@@ -96,7 +96,7 @@ const AdminLogin = () => {
               />
             </div>
             <div>
-              <label className=" text-start text-sm text-slate-400 mb-2 block">
+              <label className=" text-start text-sm text-slate-800 mb-2 block">
                 Password
               </label>
               <input

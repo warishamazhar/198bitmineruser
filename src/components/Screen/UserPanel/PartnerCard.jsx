@@ -5,7 +5,7 @@ import moment from "moment";
 
 const StatItem = ({ icon, label, value }) => (
   <div className="flex flex-col">
-    <p className="text-xs text-slate-400 mb-1">{label}</p>
+    <p className="text-xs text-slate-800 mb-1">{label}</p>
     <div className="flex items-center gap-2">
       <div className="w-8 h-8 flex items-center justify-center rounded-lg bg-blue-500/10 text-blue-400">
         <i className={`fa-solid ${icon}`} />
@@ -51,7 +51,7 @@ const PartnerCard = ({ partner, index }) => {
           <p className="font-bold text-white text-lg">
             {username || "Unnamed"}
           </p>
-          <p className="text-slate-400 text-sm truncate max-w-[160px]">
+          <p className="text-slate-800 text-sm truncate max-w-[160px]">
             {maskWalletAddress(account) || "N/A"}
           </p>
         </div>

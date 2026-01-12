@@ -21,8 +21,8 @@ const Breadcrumb = () => {
 
     return (
         <div className="mb-1">
-            <p className="text-slate-400 text-sm">
-                Dashboard / <span className="text-slate-200 font-medium">{generateBreadcrumb()}</span>
+            <p className="text-slate-800 text-sm">
+                Dashboard / <span className="text-black font-medium">{generateBreadcrumb()}</span>
             </p>
         </div>
     );

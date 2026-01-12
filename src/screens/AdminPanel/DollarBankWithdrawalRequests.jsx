@@ -310,7 +310,7 @@ const DollarBankWithdrawalRequests = () => {
           <h1 className="text-3xl font-bold text-white">
             Dollar Bank Withdrawal Requests
           </h1>
-          <p className="text-slate-400 mt-1">
+          <p className="text-slate-800 mt-1">
             Manage Dollar Bank withdrawal requests from users
           </p>
         </div>

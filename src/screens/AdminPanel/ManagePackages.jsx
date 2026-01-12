@@ -448,7 +448,7 @@ const ManagePackage = () => {
       <div className="flex justify-between items-center">
         <div>
           <h1 className="text-3xl font-bold text-white">Manage Packages</h1>
-          <p className="text-slate-400 mt-1">
+          <p className="text-slate-800 mt-1">
             Create, update, and delete investment packages.
           </p>
         </div>
@@ -503,7 +503,7 @@ const ManagePackage = () => {
             </h2>
             <form onSubmit={handleFormSubmit} className="space-y-4 text-sm">
               <div className="space-y-2">
-                <span className="text-sm text-slate-400">Title</span>
+                <span className="text-sm text-slate-800">Title</span>
                 <input
                   type="text"
                   name="title"
@@ -514,7 +514,7 @@ const ManagePackage = () => {
                 />
               </div>
               <div className="space-y-2">
-                <span className="text-sm text-slate-400">
+                <span className="text-sm text-slate-800">
                   Minimum Investment
                 </span>
                 <input
@@ -527,7 +527,7 @@ const ManagePackage = () => {
                 />
               </div>
               <div className="space-y-2">
-                <span className="text-sm text-slate-400">
+                <span className="text-sm text-slate-800">
                   Maximum Investment
                 </span>
                 <input
@@ -540,7 +540,7 @@ const ManagePackage = () => {
                 />
               </div>
               <div className="space-y-2">
-                <span className="text-sm text-slate-400">
+                <span className="text-sm text-slate-800">
                   Profit Percentage
                 </span>
                 <input
@@ -553,7 +553,7 @@ const ManagePackage = () => {
                 />
               </div>
               <div className="space-y-2">
-                <span className="text-sm text-slate-400">
+                <span className="text-sm text-slate-800">
                   Profit Limit
                 </span>
                 <input
@@ -566,7 +566,7 @@ const ManagePackage = () => {
                 />
               </div>
               <div className="space-y-2">
-                <span className="text-sm text-slate-400">
+                <span className="text-sm text-slate-800">
                   Package Tags/Features (separated by comma)
                 </span>
                 <input
@@ -579,7 +579,7 @@ const ManagePackage = () => {
                 />
               </div>
               <div className="space-y-2">
-                <span className="text-sm text-slate-400">ROI per day</span>
+                <span className="text-sm text-slate-800">ROI per day</span>
                 <input
                   type="number"
                   name="perDayRoi"

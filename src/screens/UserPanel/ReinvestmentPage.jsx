@@ -19,7 +19,7 @@ const StatCard = ({ icon, label, value, color, subLabel }) => (
         <i className={`fa-solid ${icon} text-2xl`}></i>
       </div>
       <div>
-        <p className="text-slate-400 text-sm">{label}</p>
+        <p className="text-slate-800 text-sm">{label}</p>
         <p className="text-white font-bold text-xl">{value}</p>
         {subLabel && <p className="text-slate-500 text-xs mt-0.5">{subLabel}</p>}
       </div>
@@ -133,11 +133,11 @@ const ReinvestmentPage = () => {
     <div className="space-y-6 mt-6">
       {/* Page Header */}
       <div>
-        <h1 className="text-2xl md:text-3xl font-bold text-white flex items-center gap-3">
+        <h1 className="text-2xl md:text-3xl font-bold text-blue-400 flex items-center gap-3">
           <i className="fa-solid fa-arrows-rotate text-emerald-500"></i>
           Reinvestment
         </h1>
-        <p className="text-slate-400 mt-1">
+        <p className="text-slate-800 mt-1">
           Reinvest your earned income (ROI, Level Income, etc.) back into your investment
         </p>
       </div>
@@ -181,7 +181,7 @@ const ReinvestmentPage = () => {
             <i className="fa-solid fa-hand-holding-dollar text-emerald-400"></i>
             Reinvest Now
           </h3>
-          <p className="text-slate-400 text-sm mt-1">
+          <p className="text-slate-800 text-sm mt-1">
             Convert your income into investment and earn more ROI
           </p>
         </div>
@@ -194,8 +194,8 @@ const ReinvestmentPage = () => {
                 <i className="fa-solid fa-wallet"></i>
               </div>
               <div>
-                <p className="text-slate-400 text-sm">Available for Reinvestment</p>
-                <p className="text-white font-bold text-lg">
+                <p className="text-slate-800 text-sm">Available for Reinvestment</p>
+                <p className="text-blue-400 font-bold text-lg">
                   $<NumberFormatCommas value={balanceData?.currentIncome || 0} decimalScale={2} />
                 </p>
               </div>
@@ -210,7 +210,7 @@ const ReinvestmentPage = () => {
 
           {/* Quick Amounts */}
           <div>
-            <p className="text-slate-400 text-sm mb-3">Quick Select</p>
+            <p className="text-slate-800 text-sm mb-3">Quick Select</p>
             <div className="flex flex-wrap gap-2">
               {quickAmounts.map((amt) => (
                 <QuickAmountBtn
@@ -225,9 +225,9 @@ const ReinvestmentPage = () => {
 
           {/* Amount Input */}
           <div>
-            <label className="text-slate-400 text-sm mb-2 block">Reinvestment Amount</label>
+            <label className="text-slate-800 text-sm mb-2 block">Reinvestment Amount</label>
             <div className="relative">
-              <span className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-lg">$</span>
+              <span className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-800 text-lg">$</span>
               <input
                 type="number"
                 value={amount}
@@ -252,11 +252,11 @@ const ReinvestmentPage = () => {
               </h4>
               <div className="space-y-2 text-sm">
                 <div className="flex justify-between">
-                  <span className="text-slate-400">Current Investment</span>
+                  <span className="text-slate-800">Current Investment</span>
                   <span className="text-white">${(balanceData?.currentInvestment || 0).toFixed(2)}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-slate-400">Reinvesting</span>
+                  <span className="text-slate-800">Reinvesting</span>
                   <span className="text-emerald-400">+${parseFloat(amount || 0).toFixed(2)}</span>
                 </div>
                 <hr className="border-slate-700" />
@@ -267,7 +267,7 @@ const ReinvestmentPage = () => {
                   </span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-slate-400">Remaining Balance</span>
+                  <span className="text-slate-800">Remaining Balance</span>
                   <span className="text-amber-400">
                     ${((balanceData?.currentIncome || 0) - parseFloat(amount || 0)).toFixed(2)}
                   </span>
@@ -282,7 +282,7 @@ const ReinvestmentPage = () => {
             disabled={isSubmitting || !amount || parseFloat(amount) <= 0 || parseFloat(amount) > (balanceData?.currentIncome || 0)}
             className={`w-full py-4 rounded-xl font-bold text-lg transition-all flex items-center justify-center gap-2 ${
               isSubmitting || !amount || parseFloat(amount) <= 0 || parseFloat(amount) > (balanceData?.currentIncome || 0)
-                ? "bg-slate-700 text-slate-400 cursor-not-allowed"
+                ? "bg-slate-700 text-slate-800 cursor-not-allowed"
                 : "bg-gradient-to-r from-emerald-600 to-teal-600 text-white hover:from-emerald-500 hover:to-teal-500 shadow-lg hover:shadow-emerald-500/25"
             }`}
           >
@@ -306,24 +306,24 @@ const ReinvestmentPage = () => {
         <div className="p-5 border-b border-slate-700/60">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
             <div>
-              <h3 className="text-xl font-bold text-white flex items-center gap-2">
+              <h3 className="text-xl font-bold text-blue-400 flex items-center gap-2">
                 <i className="fa-solid fa-clock-rotate-left text-blue-400"></i>
                 Reinvestment History
               </h3>
-              <p className="text-slate-400 text-sm mt-1">
+              <p className="text-slate-800 text-sm mt-1">
                 Your recent reinvestment transactions
               </p>
             </div>
             {summary && (
               <div className="flex items-center gap-4 text-sm">
                 <div className="bg-slate-800/60 px-3 py-1.5 rounded-lg">
-                  <span className="text-slate-400">Today: </span>
+                  <span className="text-slate-800">Today: </span>
                   <span className="text-emerald-400 font-semibold">
                     ${(summary.todayTotal || 0).toFixed(2)}
                   </span>
                 </div>
                 <div className="bg-slate-800/60 px-3 py-1.5 rounded-lg">
-                  <span className="text-slate-400">Total: </span>
+                  <span className="text-slate-800">Total: </span>
                   <span className="text-white font-semibold">
                     ${(summary.totalReinvested || 0).toFixed(2)}
                   </span>
@@ -337,7 +337,7 @@ const ReinvestmentPage = () => {
         <div className="overflow-x-auto">
           <table className="w-full">
             <thead>
-              <tr className="bg-slate-800/40 text-slate-400 text-sm">
+              <tr className="bg-slate-800/40 text-slate-800 text-sm">
                 <th className="text-left px-5 py-3 font-medium">#</th>
                 <th className="text-left px-5 py-3 font-medium">Transaction ID</th>
                 <th className="text-left px-5 py-3 font-medium">Amount</th>
@@ -352,7 +352,7 @@ const ReinvestmentPage = () => {
                     key={tx._id || index}
                     className="border-b border-slate-700/40 hover:bg-slate-800/30 transition-colors"
                   >
-                    <td className="px-5 py-4 text-slate-400">
+                    <td className="px-5 py-4 text-slate-800">
                       {startIndex + index + 1}
                     </td>
                     <td className="px-5 py-4">
@@ -381,7 +381,7 @@ const ReinvestmentPage = () => {
                         {tx.status}
                       </span>
                     </td>
-                    <td className="px-5 py-4 text-slate-400 text-sm">
+                    <td className="px-5 py-4 text-slate-800 text-sm">
                       {tx.createdAt ? moment(tx.createdAt).format("DD MMM YYYY, hh:mm A") : "N/A"}
                     </td>
                   </tr>
@@ -391,7 +391,7 @@ const ReinvestmentPage = () => {
                   <td colSpan="5" className="px-5 py-12 text-center">
                     <div className="flex flex-col items-center gap-2">
                       <i className="fa-solid fa-inbox text-4xl text-slate-600"></i>
-                      <p className="text-slate-400">No reinvestment history found</p>
+                      <p className="text-slate-800">No reinvestment history found</p>
                       <p className="text-slate-500 text-sm">Start reinvesting to see your history here</p>
                     </div>
                   </td>
@@ -419,9 +419,9 @@ const ReinvestmentPage = () => {
           <i className="fa-solid fa-circle-info text-blue-400 mt-0.5"></i>
           <div className="text-sm">
             <p className="text-slate-300">
-              <span className="font-semibold text-white">About Reinvestment:</span> Reinvesting your income adds to your principal investment amount, which will earn more daily ROI.
+              <span className="font-semibold text-blue-400">About Reinvestment:</span> Reinvesting your income adds to your principal investment amount, which will earn more daily ROI.
             </p>
-            <ul className="mt-2 text-slate-400 space-y-1">
+            <ul className="mt-2 text-slate-800 space-y-1">
               <li className="flex items-center gap-2">
                 <i className="fa-solid fa-check text-emerald-400 w-4"></i>
                 <span>Minimum reinvestment: <strong className="text-white">$10</strong></span>

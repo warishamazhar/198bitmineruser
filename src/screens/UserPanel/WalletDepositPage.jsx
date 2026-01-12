@@ -53,7 +53,8 @@ const WalletDepositPage = () => {
 
   return (
     <div className="max-w-2xl mx-auto">
-      <div className="relative bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 border border-blue-800/30 rounded-3xl p-8 shadow-2xl hover:shadow-blue-500/10 transition-all duration-500 overflow-hidden">
+     <div className="relative bg-gradient-to-br from-white via-[#f5f7ff] to-white border border-blue-200 rounded-3xl p-8 shadow-xl">
+
         
         {/* Background Pattern */}
         <div className="absolute inset-0 bg-gradient-to-r from-blue-600/5 via-transparent to-cyan-600/5"></div>
@@ -62,14 +63,16 @@ const WalletDepositPage = () => {
         {/* Header */}
         <div className="relative flex items-center justify-between mb-8">
           <div className="flex items-center gap-4">
-            <div className="p-4 bg-gradient-to-br from-green-500/20 to-emerald-500/20 border border-green-500/30 rounded-2xl shadow-lg shadow-green-500/10">
-              <ArrowUpRight className="w-8 h-8 text-green-400" />
+            <div className="p-4 bg-gradient-to-br from-purple-500/15 to-blue-500/15 border border-purple-300 rounded-2xl">
+
+              <ArrowUpRight className="w-8 h-8 text-purple-500" />
             </div>
             <div>
-              <h2 className="text-3xl font-bold text-white mb-1">
-                Wallet Deposit
-              </h2>
-              <p className="text-slate-400">Add funds to your investment wallet</p>
+              <h2 className="text-3xl font-bold mb-1 bg-gradient-to-r from-purple-600 to-blue-500 bg-clip-text text-transparent">
+  Wallet Deposit
+</h2>
+
+              <p className="text-slate-600">Add funds to your investment wallet</p>
             </div>
           </div>
         </div>
@@ -77,10 +80,10 @@ const WalletDepositPage = () => {
         {/* Security Badge */}
         <div className="relative mb-8 p-4 bg-gradient-to-r from-green-500/10 to-emerald-500/10 border border-green-500/20 rounded-xl">
           <div className="flex items-center gap-3">
-            <Shield className="w-5 h-5 text-green-400 flex-shrink-0" />
+            <Shield className="w-5 h-5 text-green-800 flex-shrink-0" />
             <div>
-              <span className="text-green-300 font-semibold">Secure Deposit</span>
-              <p className="text-green-200/70 text-sm mt-1">
+              <span className="text-green-500 font-semibold">Secure Deposit</span>
+              <p className="text-green-500/70 text-sm mt-1">
                 Your funds are protected with bank-level encryption and instant processing
               </p>
             </div>
@@ -90,7 +93,7 @@ const WalletDepositPage = () => {
         {/* Quick Amount Buttons */}
         <div className="relative mb-6">
           <label className="flex items-center gap-2 text-sm font-semibold text-slate-300 mb-3">
-            <DollarSign className="w-4 h-4 text-green-400" />
+            <DollarSign className="w-4 h-4 text-green-800" />
             Quick Select Amount
           </label>
           <div className="grid grid-cols-4 gap-3">
@@ -154,18 +157,19 @@ const WalletDepositPage = () => {
 
         {/* Deposit Summary */}
         {amount && Number(amount) >= 100 && (
-          <div className="relative mb-8 p-5 bg-gradient-to-r from-green-500/10 to-emerald-500/10 border border-green-500/20 rounded-xl">
+          <div className="relative mb-8 p-5 bg-gradient-to-r from-purple-500/10 to-blue-500/10 border border-purple-200
+ border border-green-500/20 rounded-xl">
             <h3 className="text-lg font-bold text-white mb-3 flex items-center gap-2">
               <CheckCircle className="w-5 h-5 text-green-400" />
               Deposit Summary
             </h3>
             <div className="space-y-3">
               <div className="flex justify-between items-center">
-                <span className="text-slate-400">Deposit Amount:</span>
+                <span className="text-slate-800">Deposit Amount:</span>
                 <span className="text-white font-bold text-xl">{getMoneySymbol()}{formatAmount(amount)}</span>
               </div>
               <div className="flex justify-between items-center">
-                <span className="text-slate-400">Processing Fee:</span>
+                <span className="text-slate-800">Processing Fee:</span>
                 <span className="text-green-400 font-semibold">{getMoneySymbol()}0.00</span>
               </div>
               <div className="border-t border-slate-600/30 pt-3">
@@ -215,7 +219,7 @@ const WalletDepositPage = () => {
 
         {/* Security Notice */}
         <div className="mt-6 p-4 bg-slate-800/30 border border-slate-700/30 rounded-xl">
-          <p className="text-xs text-slate-400 flex items-start gap-2">
+          <p className="text-xs text-slate-800 flex items-start gap-2">
             <Shield className="w-4 h-4 text-green-400 flex-shrink-0 mt-0.5" />
             <span>
               All deposits are processed instantly and secured with military-grade encryption. Your funds will be available for investment immediately after confirmation.

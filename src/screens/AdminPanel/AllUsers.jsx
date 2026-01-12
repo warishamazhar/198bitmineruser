@@ -340,7 +340,10 @@ const AllUsers = () => {
           })
         );
         localStorage.setItem("access", response.admin);
-        navigate(AuthenticatedUserRouters.DASHBOARD);
+       navigate("/admin"); // if admin file
+// OR
+navigate("/user");  // if user file
+
         Swal.fire({
           icon: "success",
           text: response?.message || "Access granted successfully",
@@ -628,7 +631,7 @@ const AllUsers = () => {
             <h2 className="text-xl font-bold text-white mb-4">Edit User</h2>
             <form onSubmit={handleEditSubmit} className="space-y-4">
               <div className="space-y-2">
-                <span className="text-slate-400 text-sm">Name</span>
+                <span className="text-slate-800 text-sm">Name</span>
                 <input
                   type="text"
                   name="username"
@@ -639,7 +642,7 @@ const AllUsers = () => {
                 />
               </div>
               <div className="space-y-2">
-                <span className="text-slate-400 text-sm">Wallet Address</span>
+                <span className="text-slate-800 text-sm">Wallet Address</span>
                 <input
                   type="text"
                   name="account"
@@ -650,7 +653,7 @@ const AllUsers = () => {
                 />
               </div>
               <div className="space-y-2">
-                <span className="text-slate-400 text-sm">Email</span>
+                <span className="text-slate-800 text-sm">Email</span>
                 <input
                   type="email"
                   name="email"
@@ -661,7 +664,7 @@ const AllUsers = () => {
                 />
               </div>
               <div className="space-y-2">
-                <span className="text-slate-400 text-sm">Country Code</span>
+                <span className="text-slate-800 text-sm">Country Code</span>
                 <input
                   type="text"
                   name="countryCode"
@@ -672,7 +675,7 @@ const AllUsers = () => {
                 />
               </div>
               <div className="space-y-2">
-                <span className="text-slate-400 text-sm">Mobile Number</span>
+                <span className="text-slate-800 text-sm">Mobile Number</span>
                 <input
                   type="tel"
                   name="mobile"
@@ -683,7 +686,7 @@ const AllUsers = () => {
                 />
               </div>
               <div className="space-y-2">
-                <span className="text-slate-400 text-sm">Country Name</span>
+                <span className="text-slate-800 text-sm">Country Name</span>
                 <input
                   type="text"
                   name="country"
@@ -694,7 +697,7 @@ const AllUsers = () => {
                 />
               </div>
               <div className="space-y-2">
-                <span className="text-slate-400 text-sm">Password</span>
+                <span className="text-slate-800 text-sm">Password</span>
                 <input
                   type="text"
                   name="password"

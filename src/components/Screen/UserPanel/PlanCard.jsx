@@ -28,10 +28,13 @@ const PlanCard = ({ plan, onSelect, isAdmin=false }) => {
         </div>
       )}
 
-      <h3 className="text-xl font-bold text-white text-center uppercase">{plan.title}</h3>
-      <p className="text-5xl font-bold text-white text-center my-6">
+      <h3 className="text-xl font-bold bg-gradient-to-r from-purple-500 to-blue-500 bg-clip-text text-transparent">
+  {plan.title}
+</h3>
+
+      <p className="text-5xl font-bold text-blue-400 text-center my-6">
         {getMoneySymbol()}{plan.min}
-        {/* <span className="text-base font-normal text-slate-400"> / min</span> */}
+        {/* <span className="text-base font-normal text-slate-800"> / min</span> */}
       </p>
 
       <ul className="space-y-3 text-slate-300 text-sm mb-8 flex-grow">
@@ -50,7 +53,7 @@ const PlanCard = ({ plan, onSelect, isAdmin=false }) => {
                     ${
                       isRecommended
                         ? "bg-blue-600 hover:bg-blue-500 cursor-pointer text-white shadow-lg shadow-blue-600/30"
-                        : "bg-slate-700/70 hover:bg-slate-700 cursor-pointer text-white"
+                        : "bg-slate-700/70 hover:bg-slate-700 cursor-pointer text-blue-400 hover:text-blue-300"
                     }
                 `}
       >

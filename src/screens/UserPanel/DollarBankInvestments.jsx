@@ -203,7 +203,7 @@ const DollarBankInvestments = () => {
               ? "bg-yellow-500/20 text-yellow-400 border border-yellow-500/30"
               : row?.status === "Withdrawn"
               ? "bg-blue-500/20 text-blue-400 border border-blue-500/30"
-              : "bg-slate-500/20 text-slate-400 border border-slate-500/30"
+              : "bg-slate-500/20 text-slate-800 border border-slate-500/30"
           }`}
         >
           {row?.status}
@@ -245,7 +245,7 @@ const DollarBankInvestments = () => {
         </div>
         <div>
           <h1 className="text-3xl font-bold text-white">My Dollar Bank Investments</h1>
-          <p className="text-slate-400 mt-1">
+          <p className="text-slate-800 mt-1">
             View and manage your Dollar Bank investments
           </p>
         </div>

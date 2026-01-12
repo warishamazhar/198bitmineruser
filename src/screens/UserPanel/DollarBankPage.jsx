@@ -244,7 +244,8 @@ const DollarBankPage = () => {
 
   return (
     <div className="max-w-2xl mx-auto">
-      <div className="relative bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 border border-blue-800/30 rounded-3xl p-8 shadow-2xl hover:shadow-blue-500/10 transition-all duration-500 overflow-hidden">
+     <div className="relative bg-hero-gradient border border-border-color rounded-3xl p-8">
+
         {/* Background Pattern */}
         <div className="absolute inset-0 bg-gradient-to-r from-blue-600/5 via-transparent to-cyan-600/5"></div>
         <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-l from-yellow-500/10 via-transparent to-transparent rounded-full blur-3xl"></div>
@@ -253,18 +254,19 @@ const DollarBankPage = () => {
         <div className="relative flex items-center justify-between mb-8">
           <div className="flex items-center gap-4">
             <div className="p-4 bg-gradient-to-br from-yellow-500/20 to-amber-500/20 border border-yellow-500/30 rounded-2xl shadow-lg shadow-yellow-500/10">
-              <Building2 className="w-8 h-8 text-yellow-400" />
+              <Building2 className="w-8 h-8 text-yellow-800" />
             </div>
             <div>
-              <h2 className="text-3xl font-bold text-white mb-1">
-                Dollar Bank Investment
-              </h2>
-              <p className="text-slate-400">Invest and earn 25% profit locked for 1 year</p>
+             <h2 className="text-3xl font-bold mb-1 bg-gradient-to-r from-purple-600 via-blue-500 to-indigo-600 bg-clip-text text-transparent">
+  Dollar Bank Investment
+</h2>
+
+              <p className="text-slate-800">Invest and earn 25% profit locked for 1 year</p>
             </div>
           </div>
           <button
             onClick={() => navigate(AuthenticatedUserRouters.DOLLAR_BANK_INVESTMENTS)}
-            className="px-4 py-2 bg-yellow-500/20 hover:bg-yellow-500/30 text-yellow-400 border border-yellow-500/30 rounded-lg transition-colors flex items-center gap-2"
+            className="px-4 py-2 bg-yellow-500/20 hover:bg-yellow-500/30 text-yellow-600 border border-yellow-500/30 rounded-lg transition-colors flex items-center gap-2"
           >
             <Eye className="w-4 h-4" />
             View My Investments
@@ -274,10 +276,10 @@ const DollarBankPage = () => {
         {/* Investment Info */}
         <div className="relative mb-8 p-4 bg-gradient-to-r from-yellow-500/10 to-amber-500/10 border border-yellow-500/20 rounded-xl">
           <div className="flex items-center gap-3">
-            <TrendingUp className="w-5 h-5 text-yellow-400 flex-shrink-0" />
+            <TrendingUp className="w-5 h-5 text-yellow-600 flex-shrink-0" />
             <div>
               <span className="text-yellow-300 font-semibold">25% Annual Profit</span>
-              <p className="text-yellow-200/70 text-sm mt-1">
+              <p className="text-yellow-500/70 text-sm mt-1">
                 Your investment will be locked for 1 year with guaranteed 25% profit return
               </p>
             </div>
@@ -300,7 +302,7 @@ const DollarBankPage = () => {
             {/* Quick Amount Buttons */}
             <div className="relative mb-6">
               <label className="flex items-center gap-2 text-sm font-semibold text-slate-300 mb-3">
-                <DollarSign className="w-4 h-4 text-yellow-400" />
+                <DollarSign className="w-4 h-4 text-yellow-600" />
                 Quick Select Amount
               </label>
               <div className="grid grid-cols-4 gap-3">
@@ -310,7 +312,7 @@ const DollarBankPage = () => {
                     onClick={() => setQuickAmount(value)}
                     className={`px-4 py-2 rounded-lg font-semibold transition-all duration-200 ${
                       amount === value.toString()
-                        ? "bg-yellow-500 text-slate-900 border-2 border-yellow-400"
+                        ? "bg-yellow-500 text-slate-900 border-2 border-yellow-600"
                         : "bg-slate-800/50 text-slate-300 border border-slate-700 hover:bg-slate-700/50 hover:border-yellow-500/50"
                     }`}
                   >
@@ -323,7 +325,7 @@ const DollarBankPage = () => {
             {/* Investment Amount Input */}
             <div className="relative mb-8">
               <label className="flex items-center gap-2 text-sm font-semibold text-slate-300 mb-3">
-                <DollarSign className="w-4 h-4 text-yellow-400" />
+                <DollarSign className="w-4 h-4 text-yellow-600" />
                 Investment Amount ({getMoneySymbol()})
               </label>
               <div className="relative">
@@ -333,11 +335,11 @@ const DollarBankPage = () => {
                   value={amount}
                   onChange={handleChange}
                   placeholder="Enter investment amount"
-                  className="remove-arrows w-full bg-slate-800/50 border border-slate-700/50 rounded-xl py-4 px-5 text-white text-lg font-semibold focus:outline-none focus:ring-2 focus:ring-yellow-500 focus:border-yellow-500/50 transition-all duration-300"
+                  className="remove-arrows w-full bg-slate-800/50 border border-slate-700/50 rounded-xl py-4 px-5 text-white text-lg font-semibold focus:outline-none focus:ring-2 focus:ring-yellow-700 focus:border-yellow-500/50 transition-all duration-300"
                 />
                 {amount && (
                   <div className="absolute right-5 top-1/2 -translate-y-1/2">
-                    <span className="text-yellow-400 font-bold text-sm">
+                    <span className="text-yellow-600 font-bold text-sm">
                       {getMoneySymbol()}
                       {formatAmount(amount)}
                     </span>
@@ -354,23 +356,23 @@ const DollarBankPage = () => {
             {amount && Number(amount) >= 100 && (
               <div className="relative mb-8 p-5 bg-gradient-to-r from-yellow-500/10 to-amber-500/10 border border-yellow-500/20 rounded-xl">
                 <h3 className="text-lg font-bold text-white mb-3 flex items-center gap-2">
-                  <CheckCircle className="w-5 h-5 text-yellow-400" />
+                  <CheckCircle className="w-5 h-5 text-yellow-600" />
                   Investment Summary
                 </h3>
                 <div className="space-y-2 text-sm">
                   <div className="flex justify-between">
-                    <span className="text-slate-400">Investment Amount:</span>
+                    <span className="text-slate-800">Investment Amount:</span>
                     <span className="text-white font-semibold">
                       {getMoneySymbol()}
                       {formatAmount(amount)}
                     </span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-slate-400">Profit Rate:</span>
-                    <span className="text-yellow-400 font-semibold">25%</span>
+                    <span className="text-slate-800">Profit Rate:</span>
+                    <span className="text-yellow-600 font-semibold">25%</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-slate-400">Lock Period:</span>
+                    <span className="text-slate-800">Lock Period:</span>
                     <span className="text-white font-semibold">1 Year</span>
                   </div>
                 </div>
@@ -397,7 +399,7 @@ const DollarBankPage = () => {
               </div>
               {amount &&
                 Number(amount) >= 100 && (
-                  <div className="absolute inset-0 bg-gradient-to-r from-yellow-400/20 via-amber-400/20 to-yellow-400/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 blur-xl"></div>
+                  <div className="absolute inset-0 bg-gradient-to-r from-yellow-600/20 via-amber-400/20 to-yellow-600/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 blur-xl"></div>
                 )}
             </button>
           </>
@@ -413,12 +415,12 @@ const DollarBankPage = () => {
               
               <div className="space-y-4">
                 <div className="flex justify-between items-center p-3 bg-slate-800/50 rounded-lg">
-                  <span className="text-slate-400">Investment ID:</span>
+                  <span className="text-slate-800">Investment ID:</span>
                   <span className="text-white font-mono font-semibold">{investmentData?.investmentId}</span>
                 </div>
                 
                 <div className="flex justify-between items-center p-3 bg-slate-800/50 rounded-lg">
-                  <span className="text-slate-400">Investment Amount:</span>
+                  <span className="text-slate-800">Investment Amount:</span>
                   <span className="text-white font-semibold text-lg">
                     {getMoneySymbol()}
                     {formatAmount(investmentData?.investment)}
@@ -426,12 +428,12 @@ const DollarBankPage = () => {
                 </div>
                 
                 <div className="flex justify-between items-center p-3 bg-slate-800/50 rounded-lg">
-                  <span className="text-slate-400">Profit Rate:</span>
-                  <span className="text-yellow-400 font-semibold text-lg">25%</span>
+                  <span className="text-slate-800">Profit Rate:</span>
+                  <span className="text-yellow-600 font-semibold text-lg">25%</span>
                 </div>
                 
                 <div className="flex justify-between items-center p-3 bg-slate-800/50 rounded-lg">
-                  <span className="text-slate-400 flex items-center gap-2">
+                  <span className="text-slate-800 flex items-center gap-2">
                     <Calendar className="w-4 h-4" />
                     Investment Date:
                   </span>
@@ -441,7 +443,7 @@ const DollarBankPage = () => {
                 </div>
                 
                 <div className="flex justify-between items-center p-3 bg-slate-800/50 rounded-lg">
-                  <span className="text-slate-400 flex items-center gap-2">
+                  <span className="text-slate-800 flex items-center gap-2">
                     <Lock className="w-4 h-4" />
                     Maturity Date:
                   </span>
@@ -451,7 +453,7 @@ const DollarBankPage = () => {
                 </div>
                 
                 <div className="flex justify-between items-center p-3 bg-slate-800/50 rounded-lg">
-                  <span className="text-slate-400">Status:</span>
+                  <span className="text-slate-800">Status:</span>
                   <span className="px-3 py-1 bg-green-500/20 text-green-400 font-semibold rounded-lg border border-green-500/30">
                     {investmentData?.status}
                   </span>
@@ -473,8 +475,8 @@ const DollarBankPage = () => {
 
         {/* Info Notice */}
         <div className="mt-6 p-4 bg-slate-800/30 border border-slate-700/30 rounded-xl">
-          <p className="text-xs text-slate-400 flex items-start gap-2">
-            <AlertCircle className="w-4 h-4 text-yellow-400 flex-shrink-0 mt-0.5" />
+          <p className="text-xs text-slate-800 flex items-start gap-2">
+            <AlertCircle className="w-4 h-4 text-yellow-600 flex-shrink-0 mt-0.5" />
             <span>
               Your investment will be locked for 1 year. You can only withdraw the amount after the maturity date. 
               The 25% profit will be added to your account upon maturity.
@@ -569,7 +571,7 @@ const DollarBankModal = ({
         <div className="flex items-center justify-between mb-6">
           <div className="flex items-center gap-3">
             <div className="p-2 bg-gradient-to-br from-yellow-500/20 to-amber-500/20 border border-yellow-500/30 rounded-lg">
-              <Building2 className="w-5 h-5 text-yellow-400" />
+              <Building2 className="w-5 h-5 text-yellow-600" />
             </div>
             <h2 className="text-white text-xl font-bold">
               Add Fund to Dollar Bank
@@ -579,14 +581,14 @@ const DollarBankModal = ({
             onClick={onClose}
             className="p-2 hover:bg-slate-800 rounded-lg transition-colors"
           >
-            <X className="w-5 h-5 text-slate-400" />
+            <X className="w-5 h-5 text-slate-800" />
           </button>
         </div>
 
         {/* Available Balance */}
         <div className="mb-4 p-3 bg-slate-800/50 rounded-lg">
           <div className="flex justify-between items-center">
-            <span className="text-slate-400 text-sm">Available Balance:</span>
+            <span className="text-slate-800 text-sm">Available Balance:</span>
             <span className="font-bold text-green-400">
               {getMoneySymbol()}
               {withdrawalAmount?.toLocaleString() || "0"}
@@ -597,7 +599,7 @@ const DollarBankModal = ({
         {/* Amount Input */}
         <div className="mb-4">
           <label className="flex items-center gap-2 text-sm font-semibold text-slate-300 mb-3">
-            <DollarSign className="w-4 h-4 text-yellow-400" />
+            <DollarSign className="w-4 h-4 text-yellow-600" />
             Investment Amount ({getMoneySymbol()})
           </label>
           <input
@@ -613,7 +615,7 @@ const DollarBankModal = ({
         {/* Info Notice */}
         <div className="mb-6 p-3 bg-yellow-500/10 border border-yellow-500/20 rounded-lg">
           <p className="text-xs text-yellow-200/80 flex items-start gap-2">
-            <AlertCircle className="w-4 h-4 text-yellow-400 flex-shrink-0 mt-0.5" />
+            <AlertCircle className="w-4 h-4 text-yellow-600 flex-shrink-0 mt-0.5" />
             <span>
               Your investment will be locked for 1 year with 25% annual profit.
               You can withdraw this amount only after the maturity date.
@@ -641,7 +643,7 @@ const DollarBankModal = ({
               Number(amount) <= 0 ||
               Number(amount) > withdrawalAmount
                 ? "bg-slate-700/50 text-slate-500 cursor-not-allowed"
-                : "bg-gradient-to-r from-yellow-500 to-amber-500 hover:from-yellow-400 hover:to-amber-400 text-white shadow-lg shadow-yellow-500/25"
+                : "bg-gradient-to-r from-yellow-500 to-amber-500 hover:from-yellow-600 hover:to-amber-400 text-white shadow-lg shadow-yellow-500/25"
             }`}
           >
             Submit

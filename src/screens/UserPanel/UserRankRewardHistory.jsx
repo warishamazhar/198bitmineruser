@@ -235,7 +235,8 @@ const UserRankRewardHistory = () => {
         {matchingCards.map((card, index) => (
           <div
             key={index}
-            className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-slate-800 to-slate-900 p-6 shadow-xl border border-slate-700/50 hover:border-blue-500/50 transition-all duration-300 hover:shadow-2xl hover:shadow-blue-500/20 group"
+            className="relative overflow-hidden rounded-2xl bg-white p-6 shadow-lg border border-slate-200 hover:border-purple-400 transition-all duration-300 hover:shadow-xl group"
+
           >
             {/* Gradient Overlay */}
             <div
@@ -257,7 +258,7 @@ const UserRankRewardHistory = () => {
               </div>
 
               {/* Title */}
-              <h3 className="text-slate-400 text-sm font-medium mb-2">
+              <h3 className="text-slate-800 text-sm font-medium mb-2">
                 {card.title}
               </h3>
 

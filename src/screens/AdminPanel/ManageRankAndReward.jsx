@@ -198,7 +198,7 @@ const ManageRankAndReward = () => {
         </h2>
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="space-y-2">
-            <span className="text-slate-400 text-sm">Title</span>
+            <span className="text-slate-800 text-sm">Title</span>
             <input
               type="text"
               name="title"
@@ -209,7 +209,7 @@ const ManageRankAndReward = () => {
             />
           </div>
           <div className="space-y-2">
-            <span className="text-slate-400 text-sm">Investment</span>
+            <span className="text-slate-800 text-sm">Investment</span>
             <input
               type="text"
               name="investment"
@@ -220,7 +220,7 @@ const ManageRankAndReward = () => {
             />
           </div>
           <div className="space-y-2">
-            <span className="text-slate-400 text-sm">Reward</span>
+            <span className="text-slate-800 text-sm">Reward</span>
             <input
               type="text"
               name="reward"
@@ -312,7 +312,7 @@ const ManageRankAndReward = () => {
             </div>
 
             {/* Date */}
-            <div className="flex items-center gap-2 mb-6 text-slate-400">
+            <div className="flex items-center gap-2 mb-6 text-slate-800">
               <Calendar className="w-4 h-4" />
               <span className="text-xs">
                 Created:{" "}
@@ -381,7 +381,7 @@ const ManageRankAndReward = () => {
             </h2>
             <form onSubmit={handleEditSubmit} className="space-y-4">
               <div className="space-y-2">
-                <span className="text-slate-400 text-sm">Title</span>
+                <span className="text-slate-800 text-sm">Title</span>
                 <input
                   type="text"
                   name="title"
@@ -392,7 +392,7 @@ const ManageRankAndReward = () => {
                 />
               </div>
               <div className="space-y-2">
-                <span className="text-slate-400 text-sm">Investment</span>
+                <span className="text-slate-800 text-sm">Investment</span>
                 <input
                   type="text"
                   name="investment"
@@ -403,7 +403,7 @@ const ManageRankAndReward = () => {
                 />
               </div>
               <div className="space-y-2">
-                <span className="text-slate-400 text-sm">Reward</span>
+                <span className="text-slate-800 text-sm">Reward</span>
                 <input
                   type="text"
                   name="reward"

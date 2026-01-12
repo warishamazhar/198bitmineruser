@@ -11,7 +11,7 @@ const CoinListItem = ({ coin, onSelect }) => {
                 <img src={coin.image} alt={coin.name} className="w-8 h-8 rounded-full" />
                 <div>
                     <p className="font-bold text-white text-left">{coin.symbol?.toUpperCase()}</p>
-                    <p className="text-xs text-slate-400 text-left">{coin.name}</p>
+                    <p className="text-xs text-slate-800 text-left">{coin.name}</p>
                 </div>
             </div>
             <div className="text-right">
