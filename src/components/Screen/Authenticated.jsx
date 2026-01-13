@@ -37,14 +37,22 @@ const Authenticated = () => {
   const role = useSelector((state) => state?.isLoggedUser?.role);
 
   // FORCE LIGHT THEME
+  // useEffect(() => {
+  //   const root = document.documentElement;
+  //   root.classList.remove("dark");
+  //   root.classList.add("light");
+  //   return () => root.classList.remove("light");
+  // }, []);
   useEffect(() => {
-    const root = document.documentElement;
-    root.classList.remove("dark");
-    root.classList.add("light");
-    return () => root.classList.remove("light");
-  }, []);
+  document.documentElement.classList.remove("dark");
+  document.documentElement.classList.add("light");
+}, []);
 
-  if (!role) return null;
+
+ if (!role) {
+  return <div style={{ padding: 20 }}>Checking session…</div>;
+}
+
 
   return (
     <Routes>
@@ -94,9 +102,49 @@ const Authenticated = () => {
       )}
 
       {/* ================= FALLBACK ================= */}
-      <Route path="*" element={<Navigate to="/user" replace />} />
+      {/* <Route path="*" element={<Navigate to="/user" replace />} /> */}
     </Routes>
   );
 };
 
 export default Authenticated; 
+// import { Routes, Route } from "react-router-dom";
+// import { useSelector } from "react-redux";
+
+// import DashboardLayout2 from "../../screens/UserPanel/DashboardLayout2";
+// import Dashboard1 from "../../screens/UserPanel/Dashboard1";
+
+// import ProfilePage from "../../screens/UserPanel/ProfilePage";
+// import Teams from "../../screens/UserPanel/Teams";
+// import InvestmentPage from "../../screens/UserPanel/InvestmentPage";
+// import ReinvestmentPage from "../../screens/UserPanel/ReinvestmentPage";
+// import MyEarningsPage from "../../screens/UserPanel/MyEarningsPage";
+// import TradingIncomeHistory from "../../screens/UserPanel/TradingIncomeHistory";
+// import InvestmentReport from "../../screens/UserPanel/InvestmentReport";
+// import AiTrade from "../../components/Screen/UserPanel/AiTrade";
+
+// const Authenticated = () => {
+//   const role = useSelector((state) => state?.isLoggedUser?.role) || "USER";
+
+//   return (
+//     <Routes>
+//       <Route element={<DashboardLayout2 />}>
+//         <Route index element={<Dashboard1 />} />
+
+//         <Route path="profile" element={<ProfilePage />} />
+//         <Route path="my-team" element={<Teams />} />
+
+//         <Route path="invest" element={<InvestmentPage />} />
+//         <Route path="reinvest" element={<ReinvestmentPage />} />
+
+//         <Route path="my-earning" element={<MyEarningsPage />} />
+//         <Route path="trading-income-history" element={<TradingIncomeHistory />} />
+
+//         <Route path="investment-report" element={<InvestmentReport />} />
+//         <Route path="ai-trade" element={<AiTrade />} />
+//       </Route>
+//     </Routes>
+//   );
+// };
+
+// export default Authenticated;

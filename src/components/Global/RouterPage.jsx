@@ -1,46 +1,57 @@
-import React, { useEffect } from "react";
-import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
-import { useDispatch, useSelector } from "react-redux";
+// import React, { useEffect } from "react";
+// import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
+// import { useDispatch, useSelector } from "react-redux";
+// import Authenticated from "../Screen/Authenticated";
+// import { loadUserFromStorage } from "../../redux/slices/authSlice";
+
+// const RouterPage = () => {
+//   const dispatch = useDispatch();
+//   const { isAuthChecked } = useSelector((state) => state.isLoggedUser);
+
+//   useEffect(() => {
+//     dispatch(loadUserFromStorage());
+//   }, [dispatch]);
+
+//   // ⛔ STOP rendering until auth is ready
+//   if (!isAuthChecked) return null;
+
+//   return (
+//     <Router>
+//       <Routes>
+//         {/* ROOT */}
+//         <Route path="/" element={<Navigate to="/user" replace />} />
+
+//         {/* USER PANEL */}
+//         <Route path="/user/*" element={<Authenticated />} />
+
+//         {/* ADMIN PANEL (optional) */}
+//         <Route path="/admin/*" element={<Authenticated />} />
+
+//         {/* FALLBACK */}
+//         <Route path="*" element={<Navigate to="/user" replace />} />
+//       </Routes>
+//     </Router>
+//   );
+// };
+
+// export default RouterPage;
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import Authenticated from "../Screen/Authenticated";
-import Auth from "../Screen/Auth";
-import { loadUserFromStorage } from "../../redux/slices/authSlice";
 
 const RouterPage = () => {
-  const dispatch = useDispatch();
-
-  const isLoggedIn = useSelector(
-    (state) => state?.isLoggedUser?.isLoggedIn
-  );
-
-  useEffect(() => {
-    dispatch(loadUserFromStorage());
-  }, [dispatch]);
-
   return (
-    <Router>
+    <BrowserRouter>
       <Routes>
-        {/* LOGIN */}
-        <Route
-          path="/login"
-          element={isLoggedIn ? <Navigate to="/user" /> : <Auth />}
-        />
+        {/* ROOT */}
+        <Route path="/" element={<Navigate to="/user" replace />} />
 
         {/* USER PANEL */}
-        <Route
-          path="/user/*"
-          element={isLoggedIn ? <Authenticated /> : <Navigate to="/login" />}
-        />
+        <Route path="/user/*" element={<Authenticated />} />
 
-        {/* ADMIN PANEL */}
-        <Route
-          path="/admin/*"
-          element={isLoggedIn ? <Authenticated /> : <Navigate to="/login" />}
-        />
-
-        {/* DEFAULT */}
-        <Route path="*" element={<Navigate to="/login" />} />
+        {/* FALLBACK */}
+        {/* <Route path="*" element={<Navigate to="/user" replace />} /> */}
       </Routes>
-    </Router>
+    </BrowserRouter>
   );
 };
 
